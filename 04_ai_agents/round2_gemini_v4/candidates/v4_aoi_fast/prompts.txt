@@ -1,0 +1,5 @@
+# AI หาตัวบอร์ดให้ก่อน แล้ว script.py ใช้ OpenCV ดูชิ้นส่วนในกรอบนั้นเอง
+[board]
+a blue circuit board
+a printed circuit board
+an electronic module

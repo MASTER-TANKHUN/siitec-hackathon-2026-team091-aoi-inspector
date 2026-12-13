@@ -1,0 +1,27 @@
+=== Evaluating D:/siit hack/final_kit_2/ENTRY_v6c on 834 cached frames ===
+  [clean               ]  20/ 20 = 100.0% | NG->OK=0 | med= 49.5ms p90=103.8ms max=165.3ms | {}
+  [contest             ]  80/ 80 = 100.0% | NG->OK=0 | med= 55.2ms p90= 93.1ms max=163.5ms | {}
+  [white_glare_shadow  ]  77/ 80 =  96.2% | NG->OK=0 | med= 79.8ms p90=146.6ms max=189.5ms | {'ok->grille': 3}
+  [light_strong        ] 139/140 =  99.3% | NG->OK=0 | med=138.6ms p90=220.0ms max=261.1ms | {'ok->usb': 1}
+     ('11', 3, 'yellow', 'ok', 'usb', 'usb 0.63')
+  [real_spot           ]  72/ 80 =  90.0% | NG->OK=0 | med=114.5ms p90=196.8ms max=254.8ms | {'ok->none': 3, 'usb->none': 3, 'grille->none': 1, 'ir->none': 1}
+     ('04', 0, 'rspot_red', 'ok', 'none', 'no board')
+     ('04', 3, 'rspot_white', 'ok', 'none', 'no board')
+     ('08', 2, 'rspot_blue', 'ok', 'none', 'no board')
+     ('09', 2, 'rspot_blue', 'usb', 'none', 'no board')
+     ('12', 0, 'rspot_red', 'grille', 'none', 'no board')
+     ('17', 0, 'rspot_red', 'usb', 'none', 'no board')
+     ('17', 1, 'rspot_green', 'usb', 'none', 'no board')
+     ('20', 3, 'rspot_white', 'ir', 'none', 'no board')
+  [white_light_mono    ] 103/140 =  73.6% | NG->OK=0 | med=160.6ms p90=194.1ms max=292.1ms | {'ok->ic': 1, 'ir->none': 11, 'ok->usb': 1, 'ok->none': 15, 'grille->none': 9}
+  [harsh_suite         ] 115/140 =  82.1% | NG->OK=0 | med=146.2ms p90=184.3ms max=227.7ms | {'ok->ic': 1, 'ir->none': 7, 'ok->none': 8, 'usb->none': 2, 'ok->usb': 2, 'grille->none': 4, 'ok->grille': 1}
+  [real_22_uncropped   ]  19/ 22 =  86.4% | NG->OK=0 | med= 72.8ms
+     ('S__4628492_0', 'ic', 'none', 'no board')
+     ('S__4628493_0', 'ic', 'none', 'no board')
+     ('S__4628497_0', 'ic', 'none', 'no board')
+TOTAL SNAPSHOT NG->OK = 0
+
+=== Continuous 3-Round Cycling-Bulb (dt=1.05s/f) ===
+  A_white_glare         : settled  8/8 (maj  8/8) | frames 40/40 (100.0%) | flickers  0 | sw 0.00f | NG->OK 0 | blk_fp 0/4
+  B_light_strong_cycle  : settled  6/8 (maj  7/8) | frames 37/40 ( 92.5%) | flickers  4 | sw 0.00f | NG->OK 0 | blk_fp 0/4
+  C_light_mono_cycle    : settled  7/8 (maj  7/8) | frames 35/40 ( 87.5%) | flickers  0 | sw 0.62f | NG->OK 0 | blk_fp 0/4

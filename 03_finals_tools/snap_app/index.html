@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>091 · ถ่ายครั้งเดียว</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d0f12; color: #e8eaed; font-family: "Leelawadee UI", "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+  header { display: flex; gap: 10px; align-items: center; padding: 6px 12px; font-size: 13px; color: #9aa0a6; }
+  header select, header button { background: #1c1f24; color: #e8eaed; border: 1px solid #30343a; border-radius: 6px; padding: 4px 8px; font: inherit; }
+  header .sp { flex: 1; }
+  #stage { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; background: #000; cursor: pointer; }
+  /* the video must stay rendered (never display:none) or Chrome stops updating it and every shot is the old frame */
+  #stage video, #stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #shot { visibility: hidden; background: #000; z-index: 1; }
+  #stage.result #shot { visibility: visible; }
+  #tag, #busy { z-index: 2; }
+  #tag { position: absolute; top: 10px; left: 12px; background: rgba(0,0,0,.6); padding: 3px 10px; border-radius: 4px; font-size: 13px; }
+  #busy { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.35); font-size: 28px; }
+  #stage.busy #busy { display: flex; }
+  footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 12px; align-items: stretch; }
+  #ans { display: flex; align-items: center; gap: 16px; border-radius: 10px; padding: 10px 18px; background: #1c1f24; min-height: 78px; }
+  #lamp { width: 54px; height: 54px; border-radius: 50%; background: #222; flex: none; box-shadow: 0 0 0 3px #30343a; }
+  #red { width: 18px; height: 18px; border-radius: 50%; background: #3a1414; flex: none; align-self: flex-start; margin-top: 4px; }
+  #red.on { background: #ff2d2d; box-shadow: 0 0 12px #ff2d2d; }
+  #txt { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  #sub { font-size: 13px; color: #9aa0a6; margin-top: 4px; font-family: Consolas, monospace; }
+  #go { font-size: 30px; font-weight: 700; padding: 0 46px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; cursor: pointer; font-family: inherit; }
+  #go:disabled { background: #30343a; color: #777; }
+  .err { color: #ff8a80; }
+</style>
+</head>
+<body>
+<header>
+  <b style="color:#e8eaed">091 อะไรนะ</b>
+  <span>ตัว:</span><select id="ver"></select>
+  <span>กล้อง:</span><select id="cam"></select>
+  <button id="ard">Arduino: ปิด</button>
+  <span id="st"></span>
+  <span class="sp"></span>
+  <span>Space / คลิกภาพ = ถ่าย · Esc = ดูสด</span>
+</header>
+<div id="stage">
+  <video id="live" autoplay playsinline muted></video>
+  <img id="shot" alt="">
+  <div id="tag">สด</div>
+  <div id="busy">กำลังดู ...</div>
+</div>
+<footer>
+  <div id="ans"><div id="red"></div><div id="lamp"></div><div><div id="txt">วางการ์ดแล้วกด ถ่าย</div><div id="sub"></div></div></div>
+  <button id="go">ถ่าย</button>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const video = $("live"), stage = $("stage");
+const NAMES = { "0 255 0": "OK · บอร์ดดี", "255 0 0": "NG · ตะแกรงหาย", "0 0 255": "NG · IC หาย",
+                "255 255 0": "NG · IR/trimpot หาย", "255 0 255": "NG · micro USB หาย", "0 0 0": "ไม่เห็นบอร์ด" };
+let stream = null, busy = false, ardOn = false;
+
+async function state(url, body) {
+  const r = await fetch(url || "/api/state", body ? { method: "POST", body: JSON.stringify(body) } : {});
+  const s = await r.json();
+  const sel = $("ver"); sel.innerHTML = "";
+  const auto = document.createElement("option"); auto.value = ""; auto.textContent = "ล่าสุดเสมอ (" + (s.versions[0] || {}).name + ")"; sel.appendChild(auto);
+  s.versions.forEach(v => { const o = document.createElement("option"); o.value = v.path; o.textContent = v.name; sel.appendChild(o); });
+  sel.value = s.auto ? "" : s.current;
+  ardOn = !!s.arduino;
+  $("ard").textContent = "Arduino: " + (s.arduino ? "เปิด " + s.arduino : "ปิด");
+  $("st").innerHTML = (s.name ? s.name + " · " + s.md5 : "") + (s.err ? ' <span class="err">' + s.err + "</span>" : "") +
+                      (s.arduino_err ? ' <span class="err">' + s.arduino_err + "</span>" : "");
+  return s;
+}
+
+async function cams() {
+  try { (await navigator.mediaDevices.getUserMedia({ video: true })).getTracks().forEach(t => t.stop()); } catch (e) {}
+  const ds = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+  const sel = $("cam"); sel.innerHTML = "";
+  ds.forEach((d, k) => { const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || "camera " + k; sel.appendChild(o); });
+  const laptop = /integrated|built-?in|internal|front|user.?facing|\bir\b|infrared|hello/i;
+  const saved = localStorage.getItem("snapCam");
+  const pick = ds.find(d => d.deviceId === saved) || ds.find(d => !laptop.test(d.label)) || ds[0];
+  if (pick) sel.value = pick.deviceId;
+  await openCam();
+}
+
+async function openCam() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  const id = $("cam").value;
+  localStorage.setItem("snapCam", id);
+  stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, ...(id ? { deviceId: { exact: id } } : {}) } });
+  video.srcObject = stream;
+  live();
+}
+
+function live() { stage.classList.remove("result"); $("tag").textContent = "สด"; }
+
+async function shoot() {
+  if (busy || !video.videoWidth) return;
+  busy = true; $("go").disabled = true; stage.classList.add("busy");
+  const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight;
+  c.getContext("2d").drawImage(video, 0, 0);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
+  try {
+    const r = await fetch("/api/snap", { method: "POST", body: blob });
+    const j = await r.json();
+    if (j.err) throw new Error(j.err);
+    $("shot").src = "data:image/jpeg;base64," + j.image;
+    stage.classList.add("result");
+    $("tag").textContent = "ภาพที่ถ่าย · " + j.name + " · " + c.width + "×" + c.height;
+    const rgb = (j.cmds.filter(x => /^RGB/i.test(x)).pop() || "RGB 0 0 0").replace(/^RGB\s+/i, "").trim().split(/\s+/).join(" ");
+    const red = (j.cmds.filter(x => /^LED R/i.test(x)).pop() || "") === "LED R 1";
+    $("lamp").style.background = "rgb(" + rgb.split(" ").join(",") + ")";
+    $("lamp").style.boxShadow = rgb === "0 0 0" ? "0 0 0 3px #30343a" : "0 0 22px rgb(" + rgb.split(" ").join(",") + ")";
+    $("red").classList.toggle("on", red);
+    $("txt").textContent = NAMES[rgb] || "RGB " + rgb;
+    const i = j.info || {};
+    const errs = Object.entries(j.errors || {}).map(([k, v]) => k + ": " + v).join(" · ");
+    $("sub").innerHTML = (i.match !== undefined ? "match " + Math.round(i.match * 100) + "% · " : "") +
+      j.cmds.join(" | ") + " · OWL " + j.ms.owl + " ms · filter " + j.ms.filter + " ms · รวม " + j.ms.total + " ms" +
+      (j.sent && j.sent.length ? (j.sent.every(x => /^OK/.test(x[1])) ? " · Arduino รับแล้ว" : ' <span class="err">Arduino: ' + j.sent.map(x => x[0] + " → " + x[1]).join(", ") + "</span>") : "") + (errs ? ' <span class="err">' + errs + "</span>" : "");
+  } catch (e) {
+    $("txt").textContent = "ผิดพลาด"; $("sub").innerHTML = '<span class="err">' + e.message + "</span>";
+  }
+  busy = false; $("go").disabled = false; stage.classList.remove("busy");
+}
+
+$("go").onclick = shoot;
+stage.onclick = shoot;
+$("cam").onchange = openCam;
+$("ver").onchange = () => state("/api/version", { path: $("ver").value });
+$("ard").onclick = () => { $("ard").textContent = "Arduino: กำลังต่อ ..."; state("/api/arduino", { on: !ardOn }); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); shoot(); }
+  if (e.code === "Escape") live();
+});
+state(); cams();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ถ่ายการ์ด · 091 อะไรนะ</title>
+<style>
+  :root { --bg:#16181d; --panel:#20232a; --ink:#eef0f3; --ink2:#9aa0aa; --acc:#257de0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Leelawadee UI","Segoe UI",sans-serif; }
+  header { display:flex; gap:12px; align-items:center; padding:10px 16px; background:var(--panel); flex-wrap:wrap; }
+  header b { font-size:18px; margin-right:8px; }
+  select, input { background:#2b2f38; color:var(--ink); border:1px solid #3a3f4a; border-radius:6px; padding:6px 8px; font:inherit; }
+  main { display:grid; grid-template-columns: 1fr 300px; gap:16px; padding:16px; }
+  .live { position:relative; background:#000; border-radius:8px; overflow:hidden; }
+  video { width:100%; display:block; }
+  .flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .25s; }
+  .side { display:flex; flex-direction:column; gap:12px; }
+  .count { font-size:56px; font-weight:700; text-align:center; }
+  .count small { display:block; font-size:16px; color:var(--ink2); font-weight:400; }
+  button { font:inherit; border:0; border-radius:8px; cursor:pointer; color:#fff; background:var(--acc); font-size:26px; padding:22px; }
+  .thumbs { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .thumbs img { width:100%; border-radius:4px; }
+  .msg, .hint { color:var(--ink2); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <b>📷 ถ่ายการ์ดจริง</b>
+  กล้อง <select id="cam"></select>
+  ขนาด <select id="res"><option value="640x480">640×480 (เท่าแอป)</option><option value="1280x720">1280×720</option><option value="1920x1080">1920×1080</option></select>
+  สภาพ <input id="cond" value="normal" size="12" title="ชื่อชุด เช่น normal, red_light, white_desk">
+  <span class="hint" id="sessname"></span>
+</header>
+<main>
+  <div class="live"><video id="v" autoplay muted playsinline></video><div class="flash" id="flash"></div></div>
+  <div class="side">
+    <div class="count"><span id="n">0</span><small>ภาพในชุดนี้</small></div>
+    <button id="snap">ถ่าย (Space)</button>
+    <div class="msg" id="msg"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="hint">ถ่ายแผ่นไหนก่อนก็ได้ Claude จะเปิดดูแล้วใส่เลขแผ่นให้เอง · เปลี่ยน "สภาพ" = เริ่มโฟลเดอร์ใหม่ · ไม่มี AI แค่บันทึกภาพ</div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let session = "", stream = null, n = 0;
+const stamp = () => { const d = new Date(), p = x => String(x).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; };
+const newSession = () => { session = `rig_${stamp()}_${($("cond").value || "x").trim()}`; n = 0; $("n").textContent = 0;
+  $("thumbs").innerHTML = ""; $("sessname").textContent = "โฟลเดอร์: real_photos/" + session; };
+
+async function listCams() {
+  const ds = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+  const sel = $("cam"); sel.innerHTML = "";
+  ds.forEach((d, k) => { const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || `camera ${k}`; sel.appendChild(o); });
+  const laptop = /integrated|built-?in|internal|front|user facing|\bir\b/i;
+  const pick = ds.find(d => d.label && !laptop.test(d.label)) || ds[0];
+  if (pick) sel.value = pick.deviceId;
+}
+async function openCam() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  const [w, h] = $("res").value.split("x").map(Number), id = $("cam").value;
+  stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: w }, height: { ideal: h }, ...(id ? { deviceId: { exact: id } } : {}) } });
+  $("v").srcObject = stream;
+  const t = stream.getVideoTracks()[0], s = t.getSettings();
+  $("msg").textContent = `กล้อง: ${t.label} · ${s.width}×${s.height}`;
+}
+async function snap() {
+  const v = $("v"); if (!v.videoWidth) { $("msg").textContent = "ยังไม่มีภาพจากกล้อง"; return; }
+  const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.95));
+  const r = await fetch(`/save?session=${encodeURIComponent(session)}`, { method: "POST", body: blob });
+  const j = await r.json();
+  if (!r.ok) { $("msg").textContent = "บันทึกไม่ได้: " + (j.error || r.status); return; }
+  n = j.k; $("n").textContent = n;
+  $("flash").style.opacity = 0.8; setTimeout(() => $("flash").style.opacity = 0, 120);
+  $("msg").textContent = `บันทึก ${j.file} (${c.width}×${c.height})`;
+  const im = document.createElement("img"); im.src = URL.createObjectURL(blob);
+  $("thumbs").prepend(im); while ($("thumbs").children.length > 6) $("thumbs").lastChild.remove();
+}
+$("snap").onclick = snap;
+$("cond").onchange = newSession;
+$("cam").onchange = () => openCam().catch(e => $("msg").textContent = "เปิดกล้องไม่ได้: " + e.message);
+$("res").onchange = $("cam").onchange;
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); snap(); }
+});
+(async () => {
+  newSession();
+  try {
+    (await navigator.mediaDevices.getUserMedia({ video: true })).getTracks().forEach(t => t.stop());  // permission once, so labels show
+    await listCams(); await openCam();
+  } catch (e) { $("msg").textContent = "เปิดกล้องไม่ได้: " + e.message; }
+})();
+</script>
+</body>
+</html>

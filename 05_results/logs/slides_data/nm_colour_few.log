@@ -1,0 +1,6 @@
+21 images on cpu
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   9%|▉         | 39/418 [00:00<00:00, 385.96it/s]Loading weights:  20%|██        | 85/418 [00:00<00:00, 429.23it/s]Loading weights:  31%|███       | 128/418 [00:00<00:00, 302.80it/s]Loading weights:  39%|███▉      | 162/418 [00:00<00:01, 225.62it/s]Loading weights:  45%|████▌     | 189/418 [00:00<00:01, 220.80it/s]Loading weights:  51%|█████     | 214/418 [00:00<00:00, 220.40it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 476.44it/s]
+0 53s
+data/v8_snap_2156 cpu total 21 / 21 | NG->OK 0 | OK->NG 0
+per hazard: {'mono_red': '3/3', 'mono_green': '3/3', 'mono_blue': '3/3', 'flare': '3/3', 'rolling': '3/3', 'spotlight': '3/3', 'awb_wood_dim': '3/3'}
+done 21 200s

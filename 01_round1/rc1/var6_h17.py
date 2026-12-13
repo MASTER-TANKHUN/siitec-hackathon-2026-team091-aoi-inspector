@@ -1,0 +1,1 @@
+VARIANTS = [("gate_hazel_17", [("NORMAL_GATE_HAZELNUT = 19.5", "NORMAL_GATE_HAZELNUT = 17.0")])]

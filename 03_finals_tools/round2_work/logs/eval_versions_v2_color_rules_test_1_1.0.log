@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   5%|4         | 20/418 [00:00<00:02, 174.61it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2442.69it/s]
+versions/v2_color_rules test N=1 s=1.0: 492/1011 = 0.487 | OK boards 489/1004 | NG boards 3/7
+  back   ic     1/1
+  back   ok     28/250
+  fc75   ok     251/251
+  fc75   usb    0/2
+  front  grille 1/2
+  front  ok     28/251
+  irmod  ir     1/2
+  irmod  ok     182/252
+  wrong: grille -> ok x1
+  wrong: ir -> ok x1
+  wrong: ok -> grille x234
+  wrong: ok -> ic x10
+  wrong: ok -> ir x270
+  wrong: ok -> none x1
+  wrong: usb -> ok x2
+  bad ('pcb1/050.JPG', 0, 'grille', 'ok', 'usb_end 0.530')
+  bad ('pcb1/0542.JPG', 0, 'ok', 'grille', 'disc 3.5 3.7')
+  bad ('pcb1/0350.JPG', 0, 'ok', 'grille', 'disc 4.4 5.1')
+  bad ('pcb1/0165.JPG', 0, 'ok', 'grille', 'disc 8.2 5.8')
+  bad ('pcb1/0692.JPG', 0, 'ok', 'grille', 'disc 2.8 3.0')
+  bad ('pcb1/0906.JPG', 0, 'ok', 'grille', 'disc 4.4 4.6')
+  bad ('pcb1/0688.JPG', 0, 'ok', 'grille', 'disc 2.0 1.4')
+  bad ('pcb1/0925.JPG', 0, 'ok', 'grille', 'disc 2.2 2.6')
+  bad ('pcb1/0173.JPG', 0, 'ok', 'grille', 'disc 2.6 3.9')
+  bad ('pcb1/0481.JPG', 0, 'ok', 'grille', 'disc 7.3 6.2')
+  bad ('pcb1/0836.JPG', 0, 'ok', 'grille', 'disc 1.3 2.6')
+  bad ('pcb1/0367.JPG', 0, 'ok', 'grille', 'disc 1.8 1.3')
+  bad ('pcb1/0785.JPG', 0, 'ok', 'grille', 'disc 2.4 4.5')
+  bad ('pcb1/0204.JPG', 0, 'ok', 'grille', 'disc 3.5 2.7')
+  bad ('pcb1/0806.JPG', 0, 'ok', 'grille', 'disc 1.4 1.5')
+  bad ('pcb1/0786.JPG', 0, 'ok', 'grille', 'disc 1.8 2.1')
+  bad ('pcb1/0898.JPG', 0, 'ok', 'grille', 'disc 3.2 3.2')
+  bad ('pcb1/0040.JPG', 0, 'ok', 'grille', 'disc 1.3 1.2')
+  bad ('pcb1/0478.JPG', 0, 'ok', 'ir', 'lblue 0.180 led 0.000')
+  bad ('pcb1/0515.JPG', 0, 'ok', 'grille', 'disc 2.3 3.1')
+  bad ('pcb1/0792.JPG', 0, 'ok', 'grille', 'disc 5.4 4.7')
+  bad ('pcb1/0184.JPG', 0, 'ok', 'grille', 'disc 6.7 4.6')
+  bad ('pcb1/0446.JPG', 0, 'ok', 'grille', 'disc 3.8 4.0')
+  bad ('pcb1/0358.JPG', 0, 'ok', 'grille', 'disc 5.1 3.7')
+  bad ('pcb1/0915.JPG', 0, 'ok', 'grille', 'disc 5.0 4.6')

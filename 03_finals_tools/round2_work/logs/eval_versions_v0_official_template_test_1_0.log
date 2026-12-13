@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   1%|          | 3/418 [00:00<00:18, 22.55it/s]Loading weights:   2%|1         | 7/418 [00:00<00:19, 21.35it/s]Loading weights:   2%|2         | 10/418 [00:00<00:24, 16.90it/s]Loading weights:   3%|3         | 14/418 [00:00<00:18, 22.27it/s]Loading weights:   4%|4         | 18/418 [00:00<00:15, 25.70it/s]Loading weights:   6%|5         | 25/418 [00:00<00:11, 34.00it/s]Loading weights:   7%|6         | 29/418 [00:01<00:18, 21.53it/s]Loading weights:   8%|7         | 32/418 [00:01<00:29, 12.91it/s]Loading weights:   8%|8         | 35/418 [00:02<00:36, 10.54it/s]Loading weights:   9%|8         | 37/418 [00:02<00:35, 10.69it/s]Loading weights:   9%|9         | 39/418 [00:02<00:41,  9.23it/s]Loading weights:  10%|#         | 42/418 [00:02<00:34, 10.97it/s]Loading weights:  11%|#         | 44/418 [00:03<00:34, 10.99it/s]Loading weights: 100%|##########| 418/418 [00:03<00:00, 134.58it/s]
+versions/v0_official_template test N=1 s=0.0: 247/1011 = 0.244 | OK boards 245/1004 | NG boards 2/7
+  back   ic     0/1
+  back   ok     0/250
+  fc75   ok     0/251
+  fc75   usb    0/2
+  front  grille 2/2
+  front  ok     245/251
+  irmod  ir     0/2
+  irmod  ok     0/252
+  wrong: ic -> grille x1
+  wrong: ir -> grille x2
+  wrong: ok -> grille x759
+  wrong: usb -> grille x2
+  bad ('pcb1/0248.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0676.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0153.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0191.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0297.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0340.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/046.JPG', 0, 'ic', 'grille', '')
+  bad ('pcb2/0976.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0806.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0784.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0135.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0820.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0240.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0866.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0712.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0583.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0508.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0211.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0138.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0863.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0522.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0181.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0158.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0405.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb2/0132.JPG', 0, 'ok', 'grille', '')

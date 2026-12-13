@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 74/418 [00:00<00:00, 728.94it/s]Loading weights:  35%|███▌      | 147/418 [00:00<00:00, 397.06it/s]Loading weights:  47%|████▋     | 195/418 [00:00<00:00, 402.04it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 896.17it/s]
+== C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v8_check/v8_snap gap 1.05s: pairs 100 · 1st answer wrong 0 · any of 3 wrong 0 · NG->OK pairs 0 · OK->NG pairs 0

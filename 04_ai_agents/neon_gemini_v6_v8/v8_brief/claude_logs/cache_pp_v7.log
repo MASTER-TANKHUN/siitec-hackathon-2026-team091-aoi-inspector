@@ -1,0 +1,41 @@
+=== Evaluating C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v7_check/v7_snap on 834 cached frames ===
+  [clean               ]  20/ 20 = 100.0% | NG->OK=0 | med= 45.9ms p90=104.9ms max=121.6ms | {}
+  [contest             ]  80/ 80 = 100.0% | NG->OK=0 | med= 55.0ms p90=100.2ms max=177.8ms | {}
+  [white_glare_shadow  ]  79/ 80 =  98.8% | NG->OK=0 | med= 71.0ms p90=146.8ms max=200.0ms | {'ok->grille': 1}
+  [light_strong        ] 140/140 = 100.0% | NG->OK=0 | med=108.3ms p90=182.1ms max=219.3ms | {}
+  [real_spot           ]  73/ 80 =  91.2% | NG->OK=0 | med=102.9ms p90=167.5ms max=398.1ms | {'ok->none': 1, 'ok->ir': 1, 'usb->none': 3, 'grille->none': 1, 'ir->none': 1}
+     ('04', 3, 'rspot_white', 'ok', 'none', 'no board')
+     ('08', 2, 'rspot_blue', 'ok', 'ir', 'pot 0.34 led_clear 0.84 led_black 0.86')
+     ('09', 2, 'rspot_blue', 'usb', 'none', 'no board')
+     ('12', 0, 'rspot_red', 'grille', 'none', 'no board')
+     ('17', 0, 'rspot_red', 'usb', 'none', 'no board')
+     ('17', 1, 'rspot_green', 'usb', 'none', 'no board')
+     ('20', 3, 'rspot_white', 'ir', 'none', 'no board')
+  [white_light_mono    ] 122/140 =  87.1% | NG->OK=3 | med=168.2ms p90=202.3ms max=283.9ms | {'ok->ic': 1, 'ir->none': 1, 'ok->none': 4, 'grille->none': 9, 'ir->ok': 3}
+     ('02', 2, 'blue', 'ok', 'ic', 'ic 0.51')
+     ('03', 2, 'blue', 'ir', 'none', 'no board')
+     ('05', 1, 'green', 'ok', 'none', 'no board')
+     ('06', 0, 'red', 'grille', 'none', 'no board')
+     ('06', 2, 'blue', 'grille', 'none', 'no board')
+     ('06', 5, 'cyan', 'grille', 'none', 'no board')
+     ('12', 1, 'green', 'grille', 'none', 'no board')
+     ('12', 2, 'blue', 'grille', 'none', 'no board')
+  [harsh_suite         ] 125/140 =  89.3% | NG->OK=1 | med=161.3ms p90=206.1ms max=237.9ms | {'ok->ic': 1, 'ir->none': 3, 'ok->none': 4, 'usb->none': 1, 'ok->usb': 1, 'grille->none': 4, 'ir->ok': 1}
+     ('02', 4, 'rolling', 'ok', 'ic', 'ic 0.54')
+     ('03', 2, 'mono_blue', 'ir', 'none', 'no board')
+     ('05', 6, 'awb_wood_dim', 'ok', 'none', 'no board')
+     ('08', 6, 'awb_wood_dim', 'ok', 'none', 'no board')
+     ('09', 6, 'awb_wood_dim', 'usb', 'none', 'no board')
+     ('11', 2, 'mono_blue', 'ok', 'usb', 'usb 0.61')
+     ('12', 1, 'mono_green', 'grille', 'none', 'no board')
+     ('12', 2, 'mono_blue', 'grille', 'none', 'no board')
+  [real_22_uncropped   ]  19/ 22 =  86.4% | NG->OK=0 | med= 80.1ms
+     ('S__4628492_0', 'ic', 'none', 'no board')
+     ('S__4628493_0', 'ic', 'none', 'no board')
+     ('S__4628497_0', 'ic', 'none', 'no board')
+TOTAL SNAPSHOT NG->OK = 4
+
+=== Continuous 3-Round Cycling-Bulb (dt=1.05s/f) ===
+  A_white_glare         : settled  8/8 (maj  8/8) | frames 40/40 (100.0%) | flickers  0 | sw 0.00f | NG->OK 0 | blk_fp 0/4
+  B_light_strong_cycle  : settled  6/8 (maj  8/8) | frames 38/40 ( 95.0%) | flickers  4 | sw 0.00f | NG->OK 0 | blk_fp 0/4
+  C_light_mono_cycle    : settled  7/8 (maj  8/8) | frames 39/40 ( 97.5%) | flickers  2 | sw 0.00f | NG->OK 0 | blk_fp 0/4

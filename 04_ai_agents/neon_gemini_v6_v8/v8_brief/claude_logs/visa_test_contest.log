@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 62/418 [00:00<00:00, 619.99it/s]Loading weights:  30%|██▉       | 124/418 [00:00<00:00, 432.79it/s]Loading weights:  41%|████      | 171/418 [00:00<00:00, 437.60it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 1082.71it/s]
+C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v7_check/v7_snap test N=2 s=1.0: 2018/2022 = 0.998 | OK boards 2004/2008 | NG boards 14/14
+  back   ic     2/2
+  back   ok     498/500
+  fc75   ok     502/502
+  fc75   usb    4/4
+  front  grille 4/4
+  front  ok     501/502
+  irmod  ir     4/4
+  irmod  ok     503/504
+  wrong: ok -> grille x1
+  wrong: ok -> ic x2
+  wrong: ok -> none x1
+  bad ('pcb1/0193.JPG', 0, 'ok', 'grille', 'grille -0.03')
+  bad ('pcb2/0255.JPG', 1, 'ok', 'ic', 'ic 0.50')
+  bad ('pcb2/0053.JPG', 0, 'ok', 'ic', 'ic 0.49')
+  bad ('pcb3/0033.JPG', 1, 'ok', 'none', 'no board')

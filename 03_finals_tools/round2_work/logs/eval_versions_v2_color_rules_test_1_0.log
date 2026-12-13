@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   6%|6         | 27/418 [00:00<00:01, 212.96it/s]Loading weights:  12%|#2        | 51/418 [00:00<00:01, 209.00it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 1670.00it/s]
+versions/v2_color_rules test N=1 s=0.0: 991/1011 = 0.980 | OK boards 986/1004 | NG boards 5/7
+  back   ic     1/1
+  back   ok     245/250
+  fc75   ok     243/251
+  fc75   usb    2/2
+  front  grille 2/2
+  front  ok     251/251
+  irmod  ir     0/2
+  irmod  ok     247/252
+  wrong: ir -> none x1
+  wrong: ir -> ok x1
+  wrong: ok -> ic x3
+  wrong: ok -> ir x7
+  wrong: ok -> usb x8
+  bad ('pcb2/0293.JPG', 0, 'ok', 'ic', 'ic 0.24 0.15 0.31')
+  bad ('pcb2/0491.JPG', 0, 'ok', 'ir', 'lblue 0.040 led 0.000')
+  bad ('pcb2/0935.JPG', 0, 'ok', 'ic', 'ic 0.24 0.15 0.25')
+  bad ('pcb2/0527.JPG', 0, 'ok', 'ir', 'lblue 0.033 led 0.000')
+  bad ('pcb2/0227.JPG', 0, 'ok', 'ic', 'ic 0.20 0.14 0.18')
+  bad ('pcb3/048.JPG', 0, 'ir', 'none', 'no board')
+  bad ('pcb3/052.JPG', 0, 'ir', 'ok', 'usb_end 0.988')
+  bad ('pcb3/0382.JPG', 0, 'ok', 'ir', 'lblue 0.065 led 0.478')
+  bad ('pcb3/0882.JPG', 0, 'ok', 'ir', 'lblue 0.068 led 0.396')
+  bad ('pcb3/0622.JPG', 0, 'ok', 'ir', 'lblue 0.068 led 0.326')
+  bad ('pcb3/0799.JPG', 0, 'ok', 'ir', 'lblue 0.060 led 0.384')
+  bad ('pcb3/0831.JPG', 0, 'ok', 'ir', 'lblue 0.067 led 0.263')
+  bad ('pcb4/0570.JPG', 0, 'ok', 'usb', 'usb_end 0.067')
+  bad ('pcb4/0262.JPG', 0, 'ok', 'usb', 'usb_end 0.067')
+  bad ('pcb4/0394.JPG', 0, 'ok', 'usb', 'usb_end 0.068')
+  bad ('pcb4/0975.JPG', 0, 'ok', 'usb', 'usb_end 0.069')
+  bad ('pcb4/0275.JPG', 0, 'ok', 'usb', 'usb_end 0.060')
+  bad ('pcb4/0184.JPG', 0, 'ok', 'usb', 'usb_end 0.047')
+  bad ('pcb4/0360.JPG', 0, 'ok', 'usb', 'usb_end 0.062')
+  bad ('pcb4/0274.JPG', 0, 'ok', 'usb', 'usb_end 0.062')

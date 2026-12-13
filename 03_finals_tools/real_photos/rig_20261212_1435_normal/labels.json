@@ -1,0 +1,26 @@
+{
+ "note": "card id read by Claude from the label printed on each card border (12 Dec 14:40); used only as ground truth",
+ "labels": {
+  "shot_001": "05_OK",
+  "shot_002": "11_OK",
+  "shot_003": "12_NG",
+  "shot_004": "03_NG",
+  "shot_005": "14_OK",
+  "shot_006": "06_NG",
+  "shot_007": "17_NG",
+  "shot_008": "18_NG",
+  "shot_009": "02_OK",
+  "shot_010": "15_NG",
+  "shot_011": "13_OK",
+  "shot_012": "07_NG",
+  "shot_013": "01_NG",
+  "shot_014": "20_NG",
+  "shot_015": "04_OK",
+  "shot_016": "08_OK",
+  "shot_017": "19_NG",
+  "shot_018": "16_OK",
+  "shot_019": "09_NG",
+  "shot_020": "10_NG",
+  "05_OK_1": "05_OK"
+ }
+}

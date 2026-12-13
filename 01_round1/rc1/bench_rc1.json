@@ -1,0 +1,94 @@
+{
+ "train": {
+  "per_orient": {
+   "r0": 0.9824,
+   "r90": 0.8736,
+   "r180": 0.8879,
+   "r270": 0.8832,
+   "mirror": 0.9248
+  },
+  "per_class": {
+   "bottle_broken_large": 0.928,
+   "bottle_broken_small": 0.874,
+   "bottle_contamination": 0.941,
+   "hazelnut_crack": 0.886,
+   "hazelnut_cut": 0.899,
+   "hazelnut_hole": 0.941,
+   "hazelnut_print": 1.0,
+   "metal_nut_bent": 0.898,
+   "metal_nut_color": 0.9,
+   "metal_nut_flip": 1.0,
+   "metal_nut_scratch": 0.747
+  },
+  "mean5": 0.9104
+ },
+ "dev": {
+  "per_orient": {
+   "r0": 0.9211,
+   "r90": 0.9243,
+   "r180": 0.8811,
+   "r270": 0.9271,
+   "mirror": 0.8848
+  },
+  "per_class": {
+   "bottle_broken_large": 0.942,
+   "bottle_broken_small": 0.969,
+   "bottle_contamination": 0.96,
+   "hazelnut_crack": 0.844,
+   "hazelnut_cut": 0.978,
+   "hazelnut_hole": 0.76,
+   "hazelnut_print": 1.0,
+   "metal_nut_bent": 0.865,
+   "metal_nut_color": 0.951,
+   "metal_nut_flip": 1.0,
+   "metal_nut_scratch": 0.715
+  },
+  "mean5": 0.9077
+ },
+ "hold": {
+  "per_orient": {
+   "r0": 0.6763,
+   "r90": 0.6154,
+   "r180": 0.676,
+   "r270": 0.7067,
+   "mirror": 0.6509
+  },
+  "per_class": {
+   "bottle_broken_large": 0.36,
+   "bottle_broken_small": 0.485,
+   "bottle_contamination": 0.667,
+   "hazelnut_crack": 0.0,
+   "hazelnut_cut": 0.933,
+   "hazelnut_hole": 0.413,
+   "hazelnut_print": 1.0,
+   "metal_nut_bent": 0.923,
+   "metal_nut_color": 0.813,
+   "metal_nut_flip": 1.0,
+   "metal_nut_scratch": 0.721
+  },
+  "mean5": 0.6651
+ },
+ "bench": {
+  "per_orient": {
+   "r0": 0.8096,
+   "r90": 0.7843,
+   "r180": 0.7998,
+   "r270": 0.8305,
+   "mirror": 0.7774
+  },
+  "per_class": {
+   "bottle_broken_large": 0.639,
+   "bottle_broken_small": 0.752,
+   "bottle_contamination": 0.827,
+   "hazelnut_crack": 0.49,
+   "hazelnut_cut": 0.954,
+   "hazelnut_hole": 0.632,
+   "hazelnut_print": 1.0,
+   "metal_nut_bent": 0.899,
+   "metal_nut_color": 0.892,
+   "metal_nut_flip": 1.0,
+   "metal_nut_scratch": 0.718
+  },
+  "mean5": 0.8003
+ }
+}

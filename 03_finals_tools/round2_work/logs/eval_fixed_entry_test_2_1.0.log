@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  10%|9         | 40/418 [00:00<00:01, 278.61it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2252.56it/s]
+entry test N=2 s=1.0: 1916/2022 = 0.948 | OK boards 1903/2008 | NG boards 13/14
+  back   ic     2/2
+  back   ok     479/500
+  fc75   ok     495/502
+  fc75   usb    4/4
+  front  grille 3/4
+  front  ok     451/502
+  irmod  ir     4/4
+  irmod  ok     478/504
+  wrong: grille -> none x1
+  wrong: ok -> grille x4
+  wrong: ok -> ic x2
+  wrong: ok -> none x99
+  bad ('pcb1/059.JPG', 1, 'grille', 'none', 'no board')
+  bad ('pcb1/0542.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0692.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0688.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0173.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0358.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0915.JPG', 1, 'ok', 'grille', 'grille 0.49')
+  bad ('pcb1/0126.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0199.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0809.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0122.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0911.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0979.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0714.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0149.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0972.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0958.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0248.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0812.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0812.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0461.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0429.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0220.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0699.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb1/0627.JPG', 0, 'ok', 'none', 'no board')

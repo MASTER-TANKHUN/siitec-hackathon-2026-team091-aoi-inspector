@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>091 อะไรนะ · SIITec Hackathon 2569 รอบชิง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif:wght@700;800&family=Noto+Serif+Thai:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ตัวเลขทุกตัวมีที่มา: READY.md · PRESLIDE.md · PRESENT_PLAN.md ข้อ 5–6 · neon/FROM_CLAUDE.md · figures_slides/make_charts.py · real_photos/rig_20261212_1435_normal
+     หลักที่ใช้: หัวข้อแต่ละหน้าเป็นประโยคที่บอกผล + มีหลักฐานภาพ 1 ชิ้น (assertion-evidence) · ไม่เอียงภาพ ไม่ใส่เงาซ้อน ไม่มีของตกแต่งที่ไม่มีความหมาย ·
+     สี 5 สีของไฟใช้เฉพาะตอนบอกชนิดชิ้นที่หาย · ตัวหนังสือเล็กสุด 14px -->
+<style>
+  :root { --ok:#22a447; --grille:#e0322b; --ic:#2563eb; --ir:#f2b705; --usb:#c43ae0;
+          --paper:#ffffff; --paper2:#f2f2f2; --ink:#141414; --brick:#b8322a; --soft:#333333; --mute:#6b6b6b; --line:#dcdcdc; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 0 60px; background:#d4d4d4; font-family:"IBM Plex Sans Thai","Leelawadee UI",sans-serif; color:var(--ink); }
+  .slide { position:relative; width:1280px; height:720px; margin:0 auto 28px; overflow:hidden; background:var(--paper); box-shadow:0 2px 10px rgba(0,0,0,.18); }
+  .abs { position:absolute; }
+  img { display:block; }
+  .serif, .hd, .big { font-family:"Noto Serif","Noto Serif Thai","Leelawadee UI",serif; }
+  .mono { font-family:"IBM Plex Mono",Consolas,monospace; }
+  .dot { display:inline-block; width:13px; height:13px; border-radius:50%; vertical-align:-1px; margin-right:7px; }
+
+  /* โครงร่วม: ขอบซ้าย 72 · เส้นฐานหัวข้อ · ท้ายหน้า */
+  .kick { left:72px; top:44px; font-size:15px; font-weight:600; color:var(--brick); letter-spacing:.03em; }
+  .kick span { color:var(--mute); font-weight:500; }
+  .hd { left:72px; top:70px; font-size:44px; font-weight:800; line-height:1.32; width:1136px; }
+  .hd em { font-style:normal; color:var(--brick); }
+  .dek { font-size:19px; line-height:1.6; color:var(--soft); }
+  .cap { font-size:14px; line-height:1.45; color:var(--mute); margin-top:8px; }
+  .folio { left:72px; right:72px; bottom:22px; border-top:1px solid var(--ink); padding-top:8px; display:flex; justify-content:space-between; font-size:13px; color:var(--mute); }
+  .folio { border-top:0 !important; }
+  .folio > span:first-child { display:none; }
+  .folio .pg { margin-left:auto; }
+  .folio .pg { font-family:"Noto Serif",serif; font-weight:700; color:var(--ink); }
+  .big { font-weight:800; line-height:1.05; }
+  .fig { border:1px solid var(--line); background:#fff; }
+  .rule { border-top:1px solid var(--ink); }
+  table.t { border-collapse:collapse; width:100%; font-size:16px; }
+  table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  table.t tr.h td { font-size:14px; color:var(--mute); border-bottom:1px solid var(--ink); }
+  table.t td.v { font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:right; }
+  .label { font-size:14px; font-weight:600; color:var(--brick); letter-spacing:.03em; margin-bottom:8px; }
+  .inkband { background:var(--ink); color:var(--paper); }
+
+  /* 1 ปก (แบบ 1 ที่เลือกไว้) */
+  .c .kick { top:46px; font-size:17px; }
+  .c .rule1 { left:72px; top:80px; width:540px; }
+  .c .hello { left:64px; top:148px; font-size:118px; font-weight:800; line-height:1.15; font-family:"Noto Serif Thai",serif; }
+  .c .team { left:72px; top:272px; font-size:42px; font-weight:700; }
+  .c .team span { color:var(--brick); }
+  .c .school { left:72px; top:332px; font-size:23px; line-height:1.55; color:var(--soft); }
+  .c .idea { left:72px; top:380px; width:540px; font-size:20px; line-height:1.6; color:var(--soft); border-left:4px solid var(--brick); padding-left:18px; }
+  .c .members { left:72px; top:510px; font-size:17px; color:var(--mute); }
+  .print { position:absolute; background:#fff; padding:10px 10px 34px; border:1px solid #d6d6d6; }
+  .print .pc { position:absolute; left:12px; bottom:8px; font-size:14px; color:#555; }
+  .band { left:0; right:0; bottom:0; height:118px; padding-left:42px; padding-right:42px; display:grid; grid-template-columns:1fr 1fr 1fr 1.35fr; }
+  .band > div { padding:20px 30px; border-right:1px solid #3a3a3a; }
+  .band .n { font-size:40px; font-weight:700; line-height:1.1; }
+  .band .tt { font-size:15px; color:#bdbdbd; margin-top:4px; }
+  .band .sw { display:inline-block; width:26px; height:26px; border-radius:50%; }
+  .band .codes { font-size:14px; line-height:1.85; color:#e2e2e2; border-right:0; }
+
+  /* ภาพเต็มขอบ */
+  .bleed { position:absolute; top:0; bottom:0; overflow:hidden; }
+  .bleed img { width:100%; height:100%; object-fit:cover; }
+  .tag { position:absolute; left:16px; bottom:14px; background:#1d1a16; color:var(--paper); font-size:14px; padding:5px 10px; }
+
+  /* 3 ขั้นตอน */
+  .steps { left:72px; top:232px; width:1136px; display:grid; grid-template-columns:repeat(5,1fr); column-gap:20px; }
+  .stp { border-top:2px solid var(--ink); padding-top:10px; }
+  .stp .no { font-family:"Noto Serif",serif; font-size:15px; font-weight:700; color:var(--brick); }
+  .stp .nm { font-size:19px; font-weight:700; margin:2px 0 10px; }
+  .stp .ph { height:140px; border:1px solid var(--line); background:#fff; overflow:hidden; }
+  .stp .ph > img { width:100%; height:100%; object-fit:cover; }
+  .stp .tx { font-size:15px; line-height:1.5; color:var(--soft); margin-top:10px; }
+  .stp code { font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--brick); }
+  .parts { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:#fff; }
+  .stp .ph.parts > img { width:100%; height:68px; object-fit:cover; }
+  .lamps { background:var(--ink) !important; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:0 16px; }
+  .lamps div { color:var(--paper); font-size:14px; display:flex; align-items:center; }
+
+  /* 8 การ์ดจริง */
+  .film { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .film figure { margin:0; }
+  .film img { width:100%; height:96px; object-fit:cover; border:1px solid var(--line); }
+  .film figcaption { font-size:14px; padding-top:4px; display:flex; align-items:center; }
+  .film .dot { width:11px; height:11px; margin-right:6px; }
+
+  /* 9 ผนังไฟ */
+  .wallnums { left:102px; top:264px; width:1178px; height:20px; }
+  .wallnums span { position:absolute; width:57px; text-align:center; font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--mute); }
+  .wallrows { left:0; top:290px; width:96px; height:320px; }
+  .wallrows div { position:absolute; left:14px; height:44px; display:flex; align-items:center; font-size:14px; color:var(--soft); }
+  .wallrows .dot { width:11px; height:11px; margin-right:5px; }
+  .walleg { left:102px; top:628px; display:flex; gap:32px; font-size:15px; color:var(--soft); }
+  .walleg span { display:flex; align-items:center; }
+  .walleg i { display:inline-block; width:22px; height:16px; margin-right:8px; }
+
+  /* 2 ไฟคะแนน */
+  .sc { display:grid; grid-template-columns:76px 1fr 40px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); font-size:17px; }
+  .sc .leds { display:flex; gap:10px; }
+  .led { display:inline-block; width:22px; height:22px; border-radius:50%; background-clip:padding-box; }
+  .led.r { background-color:#e0322b; border:4px solid #f8d2d0; }
+  .led.b { background-color:#2563eb; border:4px solid #cfddfb; }
+  .led.y { background-color:#f2b705; border:4px solid #fcedc0; }
+  .led.g { background-color:#22a447; border:4px solid #ceebd7; }
+  .led.off { background-color:#fff; border:3px solid #cfcfcf; width:24px; height:24px; margin:1px; }
+  .sc .p { font-family:"Noto Serif",serif; font-size:26px; font-weight:800; text-align:right; }
+  /* 6 ตารางคะแนน */
+  .board .br { display:grid; grid-template-columns:260px 210px 1fr; align-items:center; border-bottom:1px solid var(--line); padding:14px 0; }
+  .board .br.h { font-size:15px; color:var(--mute); border-bottom:1px solid var(--ink); padding:6px 0; }
+  .board .br.bad { background:#fdf1f0; }
+  .board .v { font-family:"Noto Serif",serif; font-size:34px; font-weight:800; padding-left:10px; }
+  .board .v span { display:block; font-family:"IBM Plex Sans Thai",sans-serif; font-size:15px; font-weight:500; color:var(--mute); }
+  .board .n { font-family:"Noto Serif",serif; font-size:56px; font-weight:800; line-height:1; }
+
+  /* 4 golden */
+  .gpx { display:grid; grid-template-columns:1fr 1fr; gap:6px 8px; } .gh { font-size:14px; color:var(--mute); }
+  .gpx img { width:100%; image-rendering:pixelated; border:1px solid var(--line); }
+  .memeg { left:1010px; top:34px; width:190px; transform:rotate(3deg); background:#fff; padding:5px 5px 6px; border:1px solid #d6d6d6; font-size:14px; text-align:center; color:#333; line-height:1.3; }
+  .memeg img { width:100%; margin-bottom:4px; }
+  .rot { left:640px; top:236px; width:568px; }
+  .rs { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .rs figure { margin:0; }
+  .rs img { width:100%; height:66px; object-fit:cover; border:1px solid var(--line); }
+  .rs figcaption { font-size:14px; padding-top:2px; }
+
+  /* 5 ตัวแก้แสง */
+  .wsw { display:flex; gap:14px; align-items:center; margin-top:12px; }
+  .wsw .chip { width:64px; height:64px; border:1px solid var(--line); flex:none; }
+  .wl { font-size:15px; color:var(--soft); margin-bottom:4px; }
+  .wbr { display:flex; align-items:center; gap:6px; font-size:14px; height:18px; }
+  .wbr span { width:12px; color:var(--mute); }
+  .wbr i { display:block; height:10px; border-radius:2px; }
+  .wbr b { font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--ink); }
+  .wmid .wx { display:flex; align-items:center; gap:14px; justify-content:center; font-family:"Noto Serif",serif; font-size:40px; font-weight:800; margin-top:10px; }
+  .wmid .wx span { display:inline-flex; width:40px; height:40px; border-radius:6px; color:#fff; font-family:"IBM Plex Sans Thai",sans-serif; font-size:20px; align-items:center; justify-content:center; }
+  .wmid .warrow { text-align:center; font-size:56px; color:var(--brick); line-height:1; margin-top:6px; }
+
+  /* 9 Nightmare */
+  .nmare { background:var(--ink); color:var(--paper); }
+  .nmare .nmq { left:72px; top:78px; font-size:30px; font-weight:600; color:#d6d6d6; }
+  .nmare .nmt { left:66px; top:112px; font-family:"Noto Serif",serif; font-size:104px; font-weight:800; letter-spacing:.02em; line-height:1.05; }
+  .nmare .nmmeme { left:922px; top:30px; width:272px; transform:rotate(3deg); background:#fff; padding:6px 6px 8px; color:#333; font-size:14px; text-align:center; }
+  .nmare .nmmeme img { width:100%; display:block; margin-bottom:5px; }
+  .nmare .nmrow { left:72px; width:1136px; }
+  .nmare .nmlab { font-size:15px; font-weight:600; color:#ff8a7f; margin-bottom:6px; }
+  .nmare .nmlab span { color:#9a9a9a; font-weight:500; }
+  .nmare .nmg { display:grid; gap:8px; }
+  .nmare .nmg figure { margin:0; }
+  .nmare .nmg img { width:100%; height:96px; object-fit:cover; display:block; }
+  .nmare .nmg figcaption { font-size:14px; line-height:1.3; color:#cfcfcf; padding-top:4px; white-space:nowrap; }
+  .nmare .nmres { left:72px; top:606px; width:1136px; display:grid; grid-template-columns:200px 200px 1fr; column-gap:36px; align-items:end; border-top:1px solid #3a3a3a; padding-top:12px; }
+  .nmare .nmres .n { font-family:"Noto Serif",serif; font-size:50px; font-weight:800; line-height:1; color:#ff8a7f; }
+  .nmare .nmres .n span { font-size:22px; color:#9a9a9a; margin-left:4px; }
+  .nmare .nmres .tt { font-size:14px; color:#bdbdbd; margin-top:4px; }
+  .nmare .nmres .note { font-size:15px; line-height:1.55; color:#cfcfcf; }
+  .nmare .folio .pg { color:var(--paper); }
+
+  /* 9 ปิด */
+  .end { background:var(--ink); color:var(--paper); }
+  .end .thx { left:66px; top:70px; font-family:"Noto Serif Thai",serif; font-size:112px; font-weight:800; line-height:1.15; }
+  .end .joke { left:72px; top:268px; width:600px; font-family:"Noto Serif","Noto Serif Thai",serif; font-size:34px; line-height:1.5; font-weight:700; }
+  .end .joke .chip { color:#7ea6ff; }
+  .end .joke .nope { color:#ff8a7f; }
+  .end .sum { left:72px; top:420px; display:flex; gap:48px; align-items:flex-end; }
+  .end .sum .n { font-family:"Noto Serif",serif; font-size:46px; font-weight:800; line-height:1.1; }
+  .end .sum .tt { font-size:15px; color:#bdbdbd; margin-top:4px; }
+  .end .folio { right:auto; width:560px; border-top-color:#3a3a3a; color:#9a9a9a; }
+  .end .folio .pg { color:var(--paper); }
+
+  @page { size:1280px 720px; margin:0; }
+  @media print {
+    body { padding:0; background:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .slide { box-shadow:none; margin:0; break-after:page; page-break-after:always; }
+    .slide:last-of-type { break-after:auto; page-break-after:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 1 สวัสดี (0:15) ===== -->
+<div class="slide c">
+  <!-- organizer logos removed; see https://github.com/SIITec-Hackathon-2026 -->
+  <div class="abs" style="left:72px; top:122px; width:500px; border-top:2px solid var(--ink)"></div>
+  <div class="abs hello">สวัสดีครับ</div>
+  <div class="abs team">ทีม <span>091</span> อะไรนะ</div>
+  <div class="abs school">โรงเรียนชลราษฎรอำรุง · จังหวัดชลบุรี</div>
+  <div class="abs idea">ให้ OWLv2 หาบอร์ด แล้วเทียบ "บอร์ดต้นแบบ" ทีละชิ้น<br>แบบเครื่อง <b style="color:var(--ink)">AOI</b> ที่ตรวจแผงวงจรในโรงงาน<br><span style="font-size:15px; color:var(--mute)">AOI = Automated Optical Inspection</span></div>
+  <div class="abs members">แทนคุณ · ค็อป · เว็บไซต์</div>
+  <div class="print" style="left:868px; top:38px; transform:rotate(4deg);"><img src="img/org_cards.jpg" style="width:300px;"><div class="pc">กระดาษข้อสอบจริงในงาน</div></div>
+  <div class="print" style="left:668px; top:160px; transform:rotate(-2.5deg);"><img src="img/hero_card01.jpg" style="width:460px;"><div class="pc">กล้องจริงของเรา · ชิป U1 และ U3 หาย จึงขึ้นไฟแดง + RGB น้ำเงิน</div></div>
+  <div class="abs band inkband">
+    <div><div class="n">20/20</div><div class="tt">การ์ดจริงใต้กล้องบนขาตั้ง ตอบถูก</div></div>
+    <div><div class="n" style="display:flex; gap:7px; align-items:center; height:44px">
+        <i class="sw" style="background:#e0322b"></i><i class="sw" style="background:#22a447"></i><i class="sw" style="background:#2563eb"></i><i class="sw" style="background:#f2b705"></i><i class="sw" style="background:#c43ae0"></i><i class="sw" style="background:#22c4d8"></i><i class="sw" style="background:#ffffff"></i></div>
+      <div class="tt">ทดสอบไฟโจมตี 7 สี</div></div>
+    <div><div class="n">33→100%</div><div class="tt">ไฟสีจัด ก่อน→หลังแก้แสง</div></div>
+    <div class="codes">
+      <span class="dot" style="background:var(--ok)"></span>ครบ
+      <span class="dot" style="background:var(--grille); margin-left:14px"></span>ตะแกรงหาย
+      <span class="dot" style="background:var(--ic); margin-left:14px"></span>ชิปหาย<br>
+      <span class="dot" style="background:var(--ir)"></span>IR / trimpot หาย
+      <span class="dot" style="background:var(--usb); margin-left:14px"></span>micro USB หาย
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2 โจทย์ (0:25) ===== -->
+<div class="slide">
+  <div class="abs kick">โจทย์</div>
+  <div class="abs hd" style="width:600px; font-size:44px">หลอดไฟสีมาแล้ว<br><em>ระบบแรกของเรารอดไหม?</em></div>
+  <div class="abs" style="left:72px; top:206px; width:560px; display:flex; align-items:center; gap:22px">
+    <div class="big" style="font-size:84px; color:var(--brick)">33%</div>
+    <div class="dek" style="font-size:17px; line-height:1.5">v4 ตอบถูก 46 จาก 140 ภาพ<br>รูปฝึก 20 รูป ใส่ไฟสีจัด 7 สีด้วยโปรแกรม</div>
+  </div>
+  <div class="abs" style="left:72px; top:356px; width:560px">
+    <div class="label">คะแนนต่อการ์ด 1 ใบ · ไฟแดง 2 + สี RGB 2</div>
+    <div class="sc"><div class="leds"><i class="led r"></i><i class="led b"></i></div><div class="d">บอร์ดเสีย บอกชิ้นที่หายถูก</div><div class="p">4</div></div>
+    <div class="sc"><div class="leds"><i class="led r"></i><i class="led y"></i></div><div class="d">บอร์ดเสีย แต่บอกชิ้นผิด</div><div class="p">2</div></div>
+    <div class="sc"><div class="leds"><i class="led off"></i><i class="led g"></i></div><div class="d">บอร์ดดี ตอบ OK</div><div class="p">4</div></div>
+    <div class="sc"><div class="leds"><i class="led off"></i><i class="led g"></i></div><div class="d" style="color:var(--brick); font-weight:600">บอร์ดเสีย แต่ตอบ OK</div><div class="p" style="color:var(--brick); font-weight:600">0</div></div>
+    <div class="cap">ไฟซ้าย = ไฟแดง (เสีย/ดี) · ไฟขวา = สี RGB บอกชนิดชิ้นที่หาย</div>
+  </div>
+  <div class="bleed" style="left:680px; width:600px; height:360px; bottom:auto"><img src="img/bulb_blue.jpg"><div class="tag">ไฟน้ำเงิน</div></div>
+  <div class="bleed" style="left:680px; width:600px; top:362px"><img src="img/bulb_red.jpg" style="object-position:center 40%"><div class="tag">ไฟแดง</div></div>
+  <div class="abs folio" style="right:auto; width:560px"><span>ทีม 091 อะไรนะ · ที่มา: คู่มือรอบชิง น.28–30, READY.md</span><span class="pg">2</span></div>
+</div>
+
+<!-- ===== 3 วิธี (0:35) ===== -->
+<div class="slide">
+  <div class="abs kick">วิธีของเรา <span>· แบบเครื่องตรวจแผงวงจรในโรงงาน (AOI)</span></div>
+  <div class="abs hd">เครื่องตรวจในโรงงานรู้ว่าแต่ละชิ้นอยู่ตรงไหน<br><em>เราทำแบบเดียวกัน</em></div>
+  <div class="abs steps">
+    <div class="stp"><div class="no">1</div><div class="nm">กล้องถ่าย</div><div class="ph"><img src="img/rig_1.jpg"></div>
+      <div class="tx">ถ้าภาพมีไฟสีรบกวน แก้แสงก่อนใน <code>my_preprocess</code></div></div>
+    <div class="stp"><div class="no">2</div><div class="nm">OWLv2 หาบอร์ด</div><div class="ph"><img src="img/hero_card01.jpg"></div>
+      <div class="tx">prompt มีแค่คำว่า board ได้กรอบรอบแผงวงจร</div></div>
+    <div class="stp"><div class="no">3</div><div class="nm">จับคู่บอร์ดต้นแบบ</div><div class="ph"><img src="img/golden_boards.jpg" style="object-position:center 30%"></div>
+      <div class="tx">บอร์ดต้นแบบคือภาพบอร์ดที่ครบทุกชิ้น หมุนและเอียงให้ตรงกับภาพ</div></div>
+    <div class="stp"><div class="no">4</div><div class="nm">ตรวจทีละชิ้น</div><div class="ph parts"><img src="img/part_back_U1.png"><img src="img/part_back_U3.png"><img src="img/part_front_grille_L.png"><img src="img/part_irmod_pot.png"><img src="img/part_irmod_led_clear.png"><img src="img/part_fc75_usb.png"></div>
+      <div class="tx">เทียบรูปทรง (NCC) และสี ณ ตำแหน่งของชิ้น ต่ำกว่าเกณฑ์แปลว่าหาย</div></div>
+    <div class="stp"><div class="no">5</div><div class="nm">ส่งไฟ Arduino</div><div class="ph lamps">
+        <div><span class="dot" style="background:var(--ok)"></span>ครบ</div>
+        <div><span class="dot" style="background:var(--grille)"></span>ตะแกรงหาย</div>
+        <div><span class="dot" style="background:var(--ic)"></span>ชิปหาย</div>
+        <div><span class="dot" style="background:var(--ir)"></span>IR / trimpot หาย</div>
+        <div><span class="dot" style="background:var(--usb)"></span>micro USB หาย</div></div>
+      <div class="tx">ตัดสินจากภาพปัจจุบันทุกครั้ง แล้วสั่งไฟใน <code>my_control</code></div></div>
+  </div>
+  <div class="abs" style="left:72px; top:556px; width:790px; display:flex; align-items:center; gap:24px; border-top:1px solid var(--line); padding-top:14px">
+    <div class="big" style="font-size:60px; color:var(--brick)">2/20</div>
+    <div class="dek" style="font-size:17px; line-height:1.55">ให้ OWLv2 แยกแบบบอร์ดเอง ถูกแค่ 2 จาก 20 รูปฝึก <b style="color:var(--ink)">หลับตาเดาสุ่ม 4 แบบ เฉลี่ยยังได้ 5</b><br>ถามหา chip หรือ trimpot ก็ได้กรอบทั้งบอร์ด prompt ของเราจึงมีแค่<br><span class="mono" style="font-size:15px; color:var(--brick)">a blue circuit board · a printed circuit board · an electronic module</span></div>
+  </div>
+  <!-- เกณฑ์ USB: figures_slides/sep_v8d/train_v8d.csv (v8d บน VisA train 75% seed 0) · ครบ 754 ภาพ ต่ำสุด 0.9189 · หาย 8 ภาพ สูงสุด 0.3713 · T["usb"]=0.68 ใน ENTRY/script.py -->
+  <div class="abs" style="left:890px; top:550px; width:318px">
+    <div style="font-size:15px; font-weight:700; color:var(--ink)">เกณฑ์มาจากไหน · ช่อง USB</div>
+    <svg width="318" height="96" viewBox="0 0 318 96" style="display:block; margin-top:2px">
+      <rect x="10.0" y="40" width="107.7" height="14" style="fill:var(--brick)"/>
+      <rect x="276.5" y="40" width="23.5" height="14" style="fill:var(--ok)"/>
+      <line x1="10" y1="47" x2="300" y2="47" stroke="#9a9a9a" stroke-width="1"/>
+      <line x1="207.2" y1="37" x2="207.2" y2="66" style="stroke:var(--ink)" stroke-width="2.5"/>
+      <text x="117.7" y="32" text-anchor="end" font-size="14" style="fill:var(--brick)">หายสูงสุด 0.37</text>
+      <text x="300" y="32" text-anchor="end" font-size="14" style="fill:var(--ok)">ครบต่ำสุด 0.92</text>
+      <text x="207.2" y="84" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">เกณฑ์ 0.68</text>
+      <text x="10" y="72" text-anchor="middle" font-size="14" style="fill:var(--mute)">0</text>
+      <text x="300" y="72" text-anchor="middle" font-size="14" style="fill:var(--mute)">1</text>
+    </svg>
+    <div style="font-size:14px; color:var(--mute); line-height:1.3">คะแนนบนภาพ VisA ชุด train 762 ภาพ</div>
+  </div>
+  <div class="abs folio"><span>ทีม 091 อะไรนะ · ที่มา: ENTRY/script.py, PRESLIDE.md</span><span class="pg">3</span></div>
+</div>
+
+<!-- ===== 4 golden board (0:30) · tools/make_golden_mock.py + data/rig_rot_v8.log (v8 36/36) ===== -->
+<div class="slide">
+  <div class="abs kick">บอร์ดต้นแบบ <span>· golden board</span></div>
+  <div class="abs hd">หมุนการ์ดไปมุมไหน<br><em>ระบบยังเจอบอร์ดไหม?</em></div>
+  <div class="abs" style="left:72px; top:232px; width:470px">
+    <div class="gpx"><div class="gh">ความสว่าง (ขาวดำ)</div><div class="gh">ความเป็นสีน้ำเงิน</div>
+      <img src="img/golden_front_gray.png"><img src="img/golden_front_blue.png">
+      <img src="img/golden_back_gray.png"><img src="img/golden_back_blue.png">
+      <img src="img/golden_irmod_gray.png"><img src="img/golden_irmod_blue.png">
+      <img src="img/golden_fc75_gray.png"><img src="img/golden_fc75_blue.png"></div>
+    <div class="dek" style="font-size:16px; margin-top:10px">แบบที่ใช้เทียบ: บอร์ด 4 แบบ แบบละ 2 แผ่น แผ่นละ 32×12 ช่อง<br>เป็นค่ากลางของภาพบอร์ดที่ครบทุกชิ้น ไม่มีการ์ดเสียสักใบ</div>
+  </div>
+  <div class="abs memeg"><img src="img/meme_golden_read.png"><div>my_filter ตอนอ่าน golden board</div></div>
+  <div class="abs rot">
+    <div class="label">กล้องจริง หมุนภาพ 6 มุม · การ์ด 07 ตะแกรงหาย</div>
+    <div class="rs"><figure><img src="data/rig_rot/07_NG_r000.jpg"><figcaption>0° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/07_NG_r035.jpg"><figcaption>35° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/07_NG_r090.jpg"><figcaption>90° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/07_NG_r140.jpg"><figcaption>140° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/07_NG_r180.jpg"><figcaption>180° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/07_NG_r270.jpg"><figcaption>270° <b style="color:#22a447">✓</b></figcaption></figure></div>
+    <div class="label" style="margin-top:10px">การ์ด 01 ชิปหาย</div>
+    <div class="rs"><figure><img src="data/rig_rot/01_NG_r000.jpg"><figcaption>0° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/01_NG_r035.jpg"><figcaption>35° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/01_NG_r090.jpg"><figcaption>90° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/01_NG_r140.jpg"><figcaption>140° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/01_NG_r180.jpg"><figcaption>180° <b style="color:#22a447">✓</b></figcaption></figure><figure><img src="data/rig_rot/01_NG_r270.jpg"><figcaption>270° <b style="color:#22a447">✓</b></figcaption></figure></div>
+  </div>
+  <div class="abs" style="left:640px; top:560px; display:flex; align-items:center; gap:18px">
+    <div class="big" style="font-size:64px; color:var(--brick)">36/36</div>
+    <div class="dek" style="font-size:16px; line-height:1.5">ภาพที่ตอบถูก (v8) การ์ด 6 ใบ × 6 มุม<br>หาแนวเอียงของบอร์ด หมุนให้ตั้งตรง<br>แล้วลองกลับหัว กลับด้าน 4 แบบ</div>
+  </div>
+  <div class="abs folio"><span></span><span class="pg">4</span></div>
+</div>
+
+<!-- ===== 5 ไฟสี: ตัวแก้แสง (0:40) · 33% = v4 46/140, 100% = v8 140/140 (data/light_strong_v8_v5.log; v5 = 135/140) · ค่าสีขอบกระดาษ = เฉลี่ยจุดสว่างสุด 3% (วิธีเดียวกับ light_fix ใน ENTRY/script.py) วัดจาก img/real_43301_0_before/after.jpg
+     พูดเพิ่มได้: วัดจากรูปจริง 9 รูป ไฟสีเพิ่มแสงแค่ช่องสีเดียว 0.27–0.69 เท่าของแสงห้อง · ภาพแสงปกติ 40 ภาพสีเพี้ยนไม่เกิน 1.03 เท่า ต่ำกว่าเกณฑ์ 1.25 ตัวแก้จึงไม่แตะ ===== -->
+<div class="slide">
+  <div class="abs kick">ไฟโจมตี 1/2 <span>· ตัวแก้แสง</span></div>
+  <div class="abs hd">ขอบกระดาษของการ์ดควรเป็นสีขาว<br><em>ถ้ามันออกม่วง เราก็รู้ว่าต้องแก้สีเท่าไร</em></div>
+  <div class="abs" style="left:72px; top:224px; width:360px">
+    <img class="fig" src="img/real_43301_0_before.jpg" style="width:360px; height:250px; object-fit:cover">
+    <div class="wsw"><div class="chip" style="background:rgb(145,156,220)"></div><div><div class="wl">รูปถ่ายจริง · ขอบกระดาษ: ออกม่วง</div><div class="wbr"><span>R</span><i style="width:85px; background:#e0322b"></i><b>145</b></div><div class="wbr"><span>G</span><i style="width:92px; background:#22a447"></i><b>156</b></div><div class="wbr"><span>B</span><i style="width:129px; background:#2563eb"></i><b>220</b></div></div></div>
+  </div>
+  <div class="abs wmid" style="left:478px; top:250px; width:324px">
+    <div class="wl" style="text-align:center">คูณแต่ละช่องสี ให้ R = G = B</div>
+    <div class="wx"><span style="background:#e0322b">R</span>× 1.52</div>
+    <div class="wx"><span style="background:#22a447">G</span>× 1.41</div>
+    <div class="wx"><span style="background:#2563eb">B</span>× 1.00</div>
+    <div class="warrow">→</div>
+  </div>
+  <div class="abs" style="left:848px; top:224px; width:360px">
+    <img class="fig" src="img/real_43301_0_after.jpg" style="width:360px; height:250px; object-fit:cover">
+    <div class="wsw"><div class="chip" style="background:rgb(222,220,216)"></div><div><div class="wl">รูปถ่ายจริง · ขอบกระดาษ: กลับเป็นขาว</div><div class="wbr"><span>R</span><i style="width:131px; background:#e0322b"></i><b>222</b></div><div class="wbr"><span>G</span><i style="width:129px; background:#22a447"></i><b>220</b></div><div class="wbr"><span>B</span><i style="width:127px; background:#2563eb"></i><b>216</b></div></div></div>
+  </div>
+  <div class="abs" style="left:72px; top:612px; display:flex; align-items:baseline; gap:16px">
+    <span class="dek" style="font-size:18px">ตอบถูกใต้ไฟสีจัด<br><span style="font-size:14px">(ตัวเลขจากรูปฝึก 20 รูป × ไฟสี 7 สี = 140 ภาพ)</span></span>
+    <span class="big" style="font-size:52px; color:#9a9a9a">33%</span><span class="big" style="font-size:40px; color:#9a9a9a">→</span><span class="big" style="font-size:64px; color:var(--brick)">100%</span>
+  </div>
+  <div class="abs folio"><span></span><span class="pg">5</span></div>
+</div>
+
+<!-- ===== 6 ตรวจสองภาพ (0:35) ===== -->
+<div class="slide">
+  <div class="abs kick">ไฟโจมตี 2/2 <span>· ทดสอบกับรูปถ่ายมือถือจริง 25 รูป</span></div>
+  <div class="abs hd">รูปฝึกได้ 100% แล้ว<br><em>กับรูปถ่ายมือถือจริงล่ะ?</em></div>
+  <div class="abs" style="left:72px; top:236px"><!--chart5--><svg viewBox="0 0 736 372" width="736" height="372" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Leelawadee UI, sans-serif" style="display:block"><text x="200.0" y="22.0" font-size="15" fill="#6b6b6b" text-anchor="start" font-weight="400" >ตอบถูก (จาก 25 รูป)</text><text x="590.0" y="22.0" font-size="15" fill="#6b6b6b" text-anchor="start" font-weight="400" >บอร์ดเสียหลุดเป็น OK</text><line x1="0" x2="736" y1="34" y2="34" stroke="#141414"/><text x="0.0" y="86.0" font-size="30" fill="#141414" text-anchor="start" font-weight="800" font-family="Noto Serif, serif">v4</text><text x="0.0" y="110.0" font-size="14" fill="#6b6b6b" text-anchor="start" font-weight="400" >ยังไม่แก้แสง</text><rect x="200" y="60" width="340" height="46" rx="4" fill="#efefef"/><path d="M200.0,60.0 H413.6 Q417.6,60.0 417.6,64.0 V102.0 Q417.6,106.0 413.6,106.0 H200.0 Z" fill="#333333"/><text x="405.6" y="92.0" font-size="24" fill="#fff" text-anchor="end" font-weight="800" font-family="Noto Serif, serif">16</text><text x="590.0" y="92.0" font-size="30" fill="#141414" text-anchor="start" font-weight="800" font-family="Noto Serif, serif">0</text><line x1="0" x2="736" y1="150" y2="150" stroke="#dcdcdc"/><text x="0.0" y="190.0" font-size="30" fill="#141414" text-anchor="start" font-weight="800" font-family="Noto Serif, serif">v5</text><text x="0.0" y="214.0" font-size="14" fill="#6b6b6b" text-anchor="start" font-weight="400" >แก้แสงทั้งภาพ</text><rect x="200" y="164" width="340" height="46" rx="4" fill="#efefef"/><path d="M200.0,164.0 H481.6 Q485.6,164.0 485.6,168.0 V206.0 Q485.6,210.0 481.6,210.0 H200.0 Z" fill="#333333"/><text x="473.6" y="196.0" font-size="24" fill="#fff" text-anchor="end" font-weight="800" font-family="Noto Serif, serif">21</text><rect x="590" y="168" width="22" height="30" rx="3" fill="#b8322a"/><text x="601.0" y="189.0" font-size="16" fill="#fff" text-anchor="middle" font-weight="800" >!</text><rect x="620" y="168" width="22" height="30" rx="3" fill="#b8322a"/><text x="631.0" y="189.0" font-size="16" fill="#fff" text-anchor="middle" font-weight="800" >!</text><text x="656.0" y="194.0" font-size="22" fill="#b8322a" text-anchor="start" font-weight="800" >2 ใบ</text><line x1="0" x2="736" y1="254" y2="254" stroke="#dcdcdc"/><text x="0.0" y="294.0" font-size="30" fill="#141414" text-anchor="start" font-weight="800" font-family="Noto Serif, serif">v8</text><text x="0.0" y="318.0" font-size="14" fill="#6b6b6b" text-anchor="start" font-weight="400" >แก้แสงทีละบริเวณ</text><rect x="200" y="268" width="340" height="46" rx="4" fill="#efefef"/><path d="M200.0,268.0 H536.0 Q540.0,268.0 540.0,272.0 V310.0 Q540.0,314.0 536.0,314.0 H200.0 Z" fill="#b8322a"/><text x="528.0" y="300.0" font-size="24" fill="#fff" text-anchor="end" font-weight="800" font-family="Noto Serif, serif">25</text><text x="590.0" y="300.0" font-size="30" fill="#141414" text-anchor="start" font-weight="800" font-family="Noto Serif, serif">0</text></svg><!--/chart5--></div>
+  <div class="abs" style="left:848px; top:232px; width:360px">
+    <div style="display:flex; gap:10px">
+      <div><img class="fig" src="img/real_43297_0_before.jpg" style="width:175px; height:130px; object-fit:cover"><div class="cap">รูปถ่ายจริง (ไฟเขียว)</div></div>
+      <div><img class="fig" src="img/real_43297_0_after.jpg" style="width:175px; height:130px; object-fit:cover"><div class="cap">หลังแก้แสง</div></div>
+    </div>
+    <div class="dek" style="font-size:16px; margin-top:14px">แก้แสงแล้วการ์ดกลับเป็นสีปกติ แต่พื้นโต๊ะกลายเป็นสีแดงจัด การแก้ทั้งภาพจึงพลาดได้ในบางรูป</div>
+    <div class="inkband" style="margin-top:16px; padding:12px 16px; font-size:16px; line-height:1.55">v8: แก้แสงทีละบริเวณของภาพ ไม่คูณทั้งภาพด้วยค่าเดียว<br>ผล 25/25 และบอร์ดเสียหลุดเป็น OK 0 ใบ</div>
+  </div>
+  <div class="abs folio"><span>ทีม 091 อะไรนะ · ถ่ายในห้อง 16 รูป ส่องไฟสี 9 รูป · ที่มา: real_photos/run_slop_crop.py, data/real25_v8.log</span><span class="pg">6</span></div>
+</div>
+
+<!-- ===== 7 สนามจริง (0:35) ===== -->
+<div class="slide">
+  <div class="bleed" style="left:0; width:560px"><img src="img/app_card10.jpg" style="object-position:left center"><div class="tag">แอปของผู้จัด · การ์ด 10 → GRILLE (match 82%) → ไฟแดง</div></div>
+  <div class="abs kick" style="left:612px">สนามจริง <span>· กล้องและการ์ดในห้องแข่ง</span></div>
+  <div class="abs hd" style="left:612px; width:596px; font-size:38px; line-height:1.3">ลองในห้องแข่ง<br><em>กล้องจริง การ์ดจริง 20 ใบ</em></div>
+  <div class="abs film" style="left:612px; top:262px; width:596px">
+    <figure><img src="img/rig_0.jpg"><figcaption><span class="dot" style="background:var(--ok)"></span>05 ครบ</figcaption></figure>
+    <figure><img src="img/rig_6.jpg"><figcaption><span class="dot" style="background:var(--grille)"></span>07 ตะแกรง</figcaption></figure>
+    <figure><img src="img/rig_3.jpg"><figcaption><span class="dot" style="background:var(--ic)"></span>01 ชิป</figcaption></figure>
+    <figure><img src="img/rig_2.jpg"><figcaption><span class="dot" style="background:var(--ir)"></span>03 IR</figcaption></figure>
+    <figure><img src="img/rig_4.jpg"><figcaption><span class="dot" style="background:var(--usb)"></span>17 USB</figcaption></figure>
+    <figure><img src="img/rig_1.jpg"><figcaption><span class="dot" style="background:var(--ok)"></span>11 ครบ</figcaption></figure>
+    <figure><img src="img/rig_5.jpg"><figcaption><span class="dot" style="background:var(--ok)"></span>13 ครบ</figcaption></figure>
+    <figure><img src="img/rig_7.jpg"><figcaption><span class="dot" style="background:var(--ir)"></span>20 trimpot</figcaption></figure>
+  </div>
+  <div class="abs" style="left:612px; top:540px; width:596px; display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:24px">
+    <div class="rule" style="padding-top:8px"><span class="big" style="font-size:36px; color:var(--brick)">20/20</span><div class="cap" style="margin-top:2px">ใบที่ตอบถูก</div></div>
+    <div class="rule" style="padding-top:8px"><span class="big" style="font-size:36px">80/80</span><div class="cap" style="margin-top:2px">คะแนนไฟ ทั้งไฟแดงและสี RGB</div></div>
+    <div class="rule" style="padding-top:8px"><span class="big" style="font-size:36px">0</span><div class="cap" style="margin-top:2px">บอร์ดเสียหลุดเป็น OK</div></div>
+  </div>
+  <div class="abs folio" style="left:612px"><span>ที่มา: real_photos/rig_20261212_1435_normal, data/rig_normal_v8.log (v8)</span><span class="pg">7</span></div>
+</div>
+
+<!-- ===== 8 ผนังไฟ 7 สี (0:25) · ที่มา: make_wall.py data/rig_light_v8.log (คอลัมน์แรก = data/v8_snap_2156 = v8, คอลัมน์สอง = ../ENTRY v5) ===== -->
+<div class="slide">
+  <div class="abs kick">ยิงไฟใส่ทุกใบ <span>· ภาพกล้องจริง + หลอดไฟจำลองจากค่าที่วัดจากรูปจริง</span></div>
+  <div class="abs hd" style="width:760px">ถ้าไฟเปลี่ยนสีใส่การ์ดทุกใบล่ะ?<br><em>20 ใบ × 7 สี = 140 ภาพ</em></div>
+  <div class="abs" style="left:880px; top:84px; text-align:right; width:328px"><div class="big" style="font-size:84px; color:var(--brick)">140</div><div class="dek" style="font-size:17px">ภาพที่ตอบถูก (v8)<br>กล้องจริง + ไฟจำลอง</div></div>
+  <div class="abs wallnums"><span style="left:0px">01</span><span style="left:59px">02</span><span style="left:118px">03</span><span style="left:177px">04</span><span style="left:236px">05</span><span style="left:295px">06</span><span style="left:354px">07</span><span style="left:413px">08</span><span style="left:472px">09</span><span style="left:531px">10</span><span style="left:590px">11</span><span style="left:649px">12</span><span style="left:708px">13</span><span style="left:767px">14</span><span style="left:826px">15</span><span style="left:885px">16</span><span style="left:944px">17</span><span style="left:1003px">18</span><span style="left:1062px">19</span><span style="left:1121px">20</span></div>
+  <div class="abs wallrows"><div style="top:0px"><span class="dot" style="background:#e0322b; border:1px solid #bbb; box-sizing:border-box"></span>แดง</div><div style="top:46px"><span class="dot" style="background:#f2b705; border:1px solid #bbb; box-sizing:border-box"></span>เหลือง</div><div style="top:92px"><span class="dot" style="background:#22a447; border:1px solid #bbb; box-sizing:border-box"></span>เขียว</div><div style="top:138px"><span class="dot" style="background:#22c4d8; border:1px solid #bbb; box-sizing:border-box"></span>ฟ้า</div><div style="top:184px"><span class="dot" style="background:#2563eb; border:1px solid #bbb; box-sizing:border-box"></span>น้ำเงิน</div><div style="top:230px"><span class="dot" style="background:#c43ae0; border:1px solid #bbb; box-sizing:border-box"></span>ม่วง</div><div style="top:276px"><span class="dot" style="background:#ffffff; border:1px solid #bbb; box-sizing:border-box"></span>ขาว</div></div>
+  <img class="abs" src="img/wall.jpg" style="left:102px; top:290px; width:1178px; height:320px">
+  <div class="abs walleg">
+    <span>ตอบถูกทุกภาพ · บอร์ดเสียหลุดเป็น OK 0</span>
+    <span style="color:var(--mute)">v5 เดิม: ถูก 132 · หลุด 3 ภาพ ที่การ์ด 20 (trimpot หาย) ใต้ไฟเขียว ฟ้า น้ำเงิน</span>
+  </div>
+  <div class="abs folio"><span></span><span class="pg">8</span></div>
+</div>
+
+<!-- ===== 9 Nightmare (0:25) · ภาพ: tools/harsh_tiles.py · ผล 131/140: neon v8_brief/eval_cache_pp.py บนแคช owl_cache (Claude รันซ้ำได้เท่ากัน 13 ธ.ค. 00:00) ===== -->
+<div class="slide nmare">
+  <div class="abs kick" style="color:#ff8a7f">ด่านสุดท้าย <span style="color:#9a9a9a">· 15 ด่าน โหดกว่าห้องแข่งจริง</span></div>
+  <div class="abs nmq">แล้วถ้าโหดกว่านี้อีก?</div>
+  <div class="abs nmt">NIGHTMARE</div>
+  <svg class="abs" style="left:770px; top:60px" width="170" height="130" viewBox="0 0 170 130">
+    <path d="M6,112 C58,124 112,104 150,44" fill="none" stroke="#ff5a4f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M126,46 L152,38 L158,66" fill="none" stroke="#ff5a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="abs nmmeme"><img src="img/meme_shock.png"><div>ระบบเราตอนเห็นด่านนี้</div></div>
+  <div class="abs nmrow" style="top:290px"><div class="nmlab">ไฟสี 7 ด่าน <span>· harsh_suite</span></div><div class="nmg" style="grid-template-columns:repeat(7,1fr)"><figure><img src="img/nmc_0.jpg"><figcaption>ไฟแดงล้วน</figcaption></figure><figure><img src="img/nmc_1.jpg"><figcaption>ไฟเขียวล้วน</figcaption></figure><figure><img src="img/nmc_2.jpg"><figcaption>ไฟน้ำเงินล้วน</figcaption></figure><figure><img src="img/nmc_3.jpg"><figcaption>ไฟจัด + แฟลร์</figcaption></figure><figure><img src="img/nmc_4.jpg"><figcaption>ภาพสองสี</figcaption></figure><figure><img src="img/nmc_5.jpg"><figcaption>สปอตไลต์ + มือบัง</figcaption></figure><figure><img src="img/nmc_6.jpg"><figcaption>ล้นขอบ + มืด</figcaption></figure></div></div>
+  <div class="abs nmrow" style="top:452px"><div class="nmlab">ไม่เกี่ยวกับสี 8 ด่าน <span>· prac_harsh</span></div><div class="nmg" style="grid-template-columns:repeat(8,1fr)"><figure><img src="img/nmp_glare.jpg"><figcaption>แสงสะท้อน</figcaption></figure><figure><img src="img/nmp_shadow.jpg"><figcaption>เงาพาด</figcaption></figure><figure><img src="img/nmp_blue_desk_clip.jpg"><figcaption>การ์ดล้นขอบ</figcaption></figure><figure><img src="img/nmp_extreme_wb.jpg"><figcaption>กล้องตั้งสีผิด</figcaption></figure><figure><img src="img/nmp_heavy_blur.jpg"><figcaption>ภาพเบลอ</figcaption></figure><figure><img src="img/nmp_heavy_tilt.jpg"><figcaption>เอียงแรง</figcaption></figure><figure><img src="img/nmp_hand_edge.jpg"><figcaption>นิ้วบัง</figcaption></figure><figure><img src="img/nmp_low_light_moire.jpg"><figcaption>มืด + ลายรบกวน</figcaption></figure></div></div>
+  <div class="abs nmres">
+    <div><div class="n">131<span>/140</span></div><div class="tt">ด่านโหด · ไฟสี 7 ด่าน (v8)</div></div>
+    <div><div class="n">158<span>/160</span></div><div class="tt">ไม่เกี่ยวกับสี 8 ด่าน (v8)</div></div>
+    <div class="note">การ์ด 20 ใบ × ทุกด่าน · บอร์ดเสียหลุดเป็น OK <b style="color:#ff8a7f">0</b> ทั้งสองชุด<br>ภาพในแถวคือภาพที่ v8 ตอบถูก พร้อมกรอบที่ระบบตรวจเจอ</div>
+  </div>
+  <div class="abs folio"><span></span><span class="pg">9</span></div>
+</div>
+
+<!-- ===== 10 ขอบคุณ (0:20) ===== -->
+<div class="slide end">
+  <div class="abs thx">ขอบคุณครับ</div>
+  <div class="abs joke">บอร์ดอาจ <span class="chip">chip หาย</span><br>แต่ระบบเรา<span class="nope">ไม่ปล่อยให้หลุดเป็น OK</span></div>
+  <div class="abs sum">
+    <div><div class="n" style="font-size:88px; color:#ff8a7f">33→100%</div><div class="tt" style="font-size:17px">ภาพไฟสีจัด ก่อนและหลังแก้แสง (รูปฝึก × ไฟ 7 สี)</div></div>
+    <div><div class="n">0</div><div class="tt">บอร์ดเสียหลุดเป็น OK<br>ในรูปจริง 20 ใบ<br>จากกล้องในห้องแข่ง</div></div>
+  </div>
+  <!-- VisA: train 3,036 = figures_slides/sep_v8d/train_v8d.csv (v8d, กรอบทั้งภาพ ไม่ผ่าน OWLv2, ชุดที่ใช้ตั้งเกณฑ์) OK 3,012/3,012 NG 24/24 · test 1,011 = v8_check/logs/visa_test_clean.log (v8 + OWLv2) OK 1,004/1,004 NG 7/7 -->
+  <div class="abs sum" style="top:590px; gap:30px">
+    <div><div class="n" style="font-size:34px">4,047/4,047</div><div class="tt">ภาพ VisA ตอบถูก<br>test 3,036 + train 1,011</div></div>
+    <div><div class="n" style="font-size:34px">4,016/4,016</div><div class="tt">บอร์ดดี ตอบ OK<br>&nbsp;</div></div>
+    <div><div class="n" style="font-size:34px; color:#ff8a7f">31/31</div><div class="tt">บอร์ดเสีย จับได้<br>&nbsp;</div></div>
+  </div>
+  <div class="bleed" style="left:700px; width:580px; background:#000"><img src="img/hero_card01.jpg" style="object-fit:contain"><div class="tag">การ์ด 01 · ชิป U1 และ U3 หาย → ไฟแดง + RGB น้ำเงิน</div></div>
+  <div class="abs folio"><span>ทีม 091 อะไรนะ · โรงเรียนชลราษฎรอำรุง จังหวัดชลบุรี</span><span class="pg">10</span></div>
+</div>
+
+</body>
+</html>

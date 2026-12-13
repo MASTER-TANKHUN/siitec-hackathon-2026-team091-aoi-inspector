@@ -1,0 +1,130 @@
+20:19:27 GOT  A (waited 0s): python -c import time;print('A in');time.sleep(6);print('A out')
+20:19:28 WAIT B: python -c print('B ran')
+20:19:33 FREE A after 6s: python -c import time;print('A in');time.sleep(6);print('A out')
+20:19:34 GOT  B (waited 6s): python -c print('B ran')
+20:19:34 FREE B after 0s: python -c print('B ran')
+20:25:11 GOT  claude (waited 0s): bash -c python featset.py entry train 1 0 f_train_raw.csv; python featset.py entry practice 8 1.0 f_practice_aug.csv; python featset.py entry train 1 1.0 f_train_aug.csv
+20:25:14 FREE claude after 3s: bash -c python featset.py entry train 1 0 f_train_raw.csv; python featset.py entry practice 8 1.0 f_practice_aug.csv; python featset.py entry train 1 1.0 f_train_aug.csv
+20:25:55 GOT  claude (waited 0s): python featset.py entry train 1 0 f_train_raw.csv
+20:29:21 FREE claude after 206s: python featset.py entry train 1 0 f_train_raw.csv
+20:29:21 GOT  claude (waited 0s): python featset.py entry practice 8 1.0 f_practice_aug.csv
+20:29:54 FREE claude after 33s: python featset.py entry practice 8 1.0 f_practice_aug.csv
+20:29:54 GOT  claude (waited 0s): python featset.py entry train 1 1.0 f_train_aug.csv
+20:37:39 FREE claude after 464s: python featset.py entry train 1 1.0 f_train_aug.csv
+20:39:10 GOT  claude (waited 0s): python evaluate.py entry test 1 0
+20:39:39 WAIT claude: python fig_pipeline.py 02 figures/pipeline_02.png 11
+20:40:46 FREE claude after 95s: python evaluate.py entry test 1 0
+20:40:46 GOT  claude (waited 0s): python evaluate.py entry test 2 1.0
+20:46:19 FREE claude after 333s: python evaluate.py entry test 2 1.0
+20:46:19 GOT  claude (waited 0s): python evaluate.py entry practice 8 1.0
+20:46:54 FREE claude after 35s: python evaluate.py entry practice 8 1.0
+20:46:54 GOT  claude (waited 0s): python evaluate.py versions/v2_color_rules test 1 0
+20:48:11 FREE claude after 77s: python evaluate.py versions/v2_color_rules test 1 0
+20:48:11 GOT  claude (waited 0s): python evaluate.py versions/v2_color_rules test 1 1.0
+20:51:02 FREE claude after 171s: python evaluate.py versions/v2_color_rules test 1 1.0
+20:51:02 GOT  claude (waited 0s): python evaluate.py versions/v0_official_template test 1 0
+20:52:17 WAIT claude: python evaluate.py entry test 1 0
+20:52:32 WAIT gemini: test prompts variants on 320 prac_aug+prac_harsh
+20:53:27 FREE claude after 145s: python evaluate.py versions/v0_official_template test 1 0
+20:53:27 GOT  claude (waited 829s): python fig_pipeline.py 02 figures/pipeline_02.png 11
+20:53:27 WAIT claude: python evaluate.py versions/v0_official_template test 1 1.0
+20:53:49 FREE claude after 22s: python fig_pipeline.py 02 figures/pipeline_02.png 11
+20:53:49 GOT  claude (waited 0s): python fig_pipeline.py 18 figures/pipeline_18.png 11
+20:54:12 FREE claude after 22s: python fig_pipeline.py 18 figures/pipeline_18.png 11
+20:54:12 GOT  claude (waited 45s): python evaluate.py versions/v0_official_template test 1 1.0
+20:57:20 FREE claude after 188s: python evaluate.py versions/v0_official_template test 1 1.0
+20:57:20 GOT  claude (waited 303s): python evaluate.py entry test 1 0
+20:57:37 WAIT claude: python fig_pipeline.py 02 figures/pipeline_02.png 11
+20:58:39 FREE claude after 79s: python evaluate.py entry test 1 0
+20:58:39 GOT  claude (waited 0s): python evaluate.py entry test 2 1.0
+21:04:03 FREE claude after 323s: python evaluate.py entry test 2 1.0
+21:04:03 GOT  gemini (waited 690s): test prompts variants on 320 prac_aug+prac_harsh
+21:04:03 WAIT claude: python evaluate.py entry practice 8 1.0
+21:04:47 FREE gemini after 44s: test prompts variants on 320 prac_aug+prac_harsh
+21:04:48 GOT  claude (waited 45s): python evaluate.py entry practice 8 1.0
+21:05:20 FREE claude after 33s: python evaluate.py entry practice 8 1.0
+21:05:22 GOT  claude (waited 465s): python fig_pipeline.py 02 figures/pipeline_02.png 11
+21:05:34 FREE claude after 12s: python fig_pipeline.py 02 figures/pipeline_02.png 11
+21:05:34 GOT  claude (waited 0s): python fig_pipeline.py 18 figures/pipeline_18.png 11
+21:05:46 FREE claude after 12s: python fig_pipeline.py 18 figures/pipeline_18.png 11
+21:05:46 GOT  claude (waited 0s): python fig_pipeline.py 08 figures/pipeline_08.png 11
+21:05:58 FREE claude after 12s: python fig_pipeline.py 08 figures/pipeline_08.png 11
+21:07:52 GOT  gemini (waited 0s): python -c 
+import subprocess, sys
+cmds = [
+    ['python', '../round2_work/evaluate.py', 'entry', 'practice', '1', '0', '7'],
+    ['python', '../round2_work/evaluate.py', 'entry', 'practice', '8', '1.0
+21:14:05 FREE gemini after 373s: python -c 
+import subprocess, sys
+cmds = [
+    ['python', '../round2_work/evaluate.py', 'entry', 'practice', '1', '0', '7'],
+    ['python', '../round2_work/evaluate.py', 'entry', 'practice', '8', '1.0
+21:14:20 GOT  gemini (waited 0s): python ..\round2_work\evaluate.py candidates/v4_aoi_full train 1 1.0 7
+21:22:31 FREE gemini after 491s: python ..\round2_work\evaluate.py candidates/v4_aoi_full train 1 1.0 7
+21:26:50 GOT  claude (waited 0s): python evaluate.py ../round2_gemini/candidates/v4_aoi_full test 1 0
+21:28:07 FREE claude after 77s: python evaluate.py ../round2_gemini/candidates/v4_aoi_full test 1 0
+21:28:07 GOT  claude (waited 0s): python evaluate.py ../round2_gemini/candidates/v4_aoi_full test 2 1.0 7
+21:33:26 FREE claude after 318s: python evaluate.py ../round2_gemini/candidates/v4_aoi_full test 2 1.0 7
+21:33:40 GOT  claude (waited 0s): python evaluate.py ../round2_gemini/candidates/v4_aoi_full practice 1 0
+21:33:53 FREE claude after 13s: python evaluate.py ../round2_gemini/candidates/v4_aoi_full practice 1 0
+21:33:53 GOT  claude (waited 0s): python evaluate.py ../round2_gemini/candidates/v4_aoi_full practice 8 1.0 7
+21:34:31 FREE claude after 39s: python evaluate.py ../round2_gemini/candidates/v4_aoi_full practice 8 1.0 7
+12:36:32 GOT  gemini (waited 0s): python -u -X utf8 d:\siit hack\final_kit_2\neon\scratch\cache_owl.py
+12:45:39 GOT  gemini (waited 0s): python -u -X utf8 scratch/cache_owl.py
+13:03:01 FREE gemini after 1042s: python -u -X utf8 scratch/cache_owl.py
+13:04:10 GOT  gemini (waited 0s): python -u -X utf8 -c import sys, time; from unittest import mock; [sys.modules.__setitem__(m, mock.MagicMock()) for m in ('ipywidgets','IPython','IPython.display')]; sys.path.insert(0, '../round2_work
+13:04:30 FREE gemini after 20s: python -u -X utf8 -c import sys, time; from unittest import mock; [sys.modules.__setitem__(m, mock.MagicMock()) for m in ('ipywidgets','IPython','IPython.display')]; sys.path.insert(0, '../round2_work
+13:05:01 GOT  gemini (waited 0s): python -u -X utf8 -c import sys, time; from unittest import mock; [sys.modules.__setitem__(m, mock.MagicMock()) for m in ('ipywidgets','IPython','IPython.display')]; sys.path.insert(0, '../round2_work
+13:05:25 FREE gemini after 25s: python -u -X utf8 -c import sys, time; from unittest import mock; [sys.modules.__setitem__(m, mock.MagicMock()) for m in ('ipywidgets','IPython','IPython.display')]; sys.path.insert(0, '../round2_work
+13:06:17 GOT  gemini (waited 0s): python -u -X utf8 scratch/cache_owl.py
+13:11:37 FREE gemini after 319s: python -u -X utf8 scratch/cache_owl.py
+13:23:30 GOT  claude (waited 0s): python -X utf8 C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/webcam/run_shot.py ../real_photos/webcam_card01_screenshot.webp C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/
+13:24:23 FREE claude after 53s: python -X utf8 C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/webcam/run_shot.py ../real_photos/webcam_card01_screenshot.webp C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/
+13:31:01 GOT  claude (waited 0s): python -X utf8 C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/webcam/run_live.py C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/webcam/card10_live.png C:/Users/US
+14:08:58 GOT  gemini (waited 0s): python -u -X utf8 scratch/run_official_gates.py
+14:18:56 GOT  gemini (waited 0s): python -u -X utf8 scratch/run_official_gates.py
+14:29:44 WAIT claude: python -X utf8 ../real_photos/run_slop_crop.py C:/Users/USER/Downloads/slop C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v6_check/out ../ENTRY_v5b_both C:/Users/USER/AppData/Local
+15:12:13 FREE gemini after 3197s: python -u -X utf8 scratch/run_official_gates.py
+15:12:15 GOT  claude (waited 2551s): python -X utf8 ../real_photos/run_slop_crop.py C:/Users/USER/Downloads/slop C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v6_check/out ../ENTRY_v5b_both C:/Users/USER/AppData/Local
+15:12:41 WAIT gemini: python -u -X utf8 scratch/run_final_verify.py
+15:16:08 FREE claude after 233s: python -X utf8 ../real_photos/run_slop_crop.py C:/Users/USER/Downloads/slop C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v6_check/out ../ENTRY_v5b_both C:/Users/USER/AppData/Local
+15:16:09 GOT  gemini (waited 208s): python -u -X utf8 scratch/run_final_verify.py
+15:41:02 FREE gemini after 1493s: python -u -X utf8 scratch/run_final_verify.py
+15:47:03 GOT  gemini (waited 0s): python -u -X utf8 scratch/run_rig_confirm.py
+15:57:04 FREE gemini after 601s: python -u -X utf8 scratch/run_rig_confirm.py
+16:00:08 GOT  claude (waited 0s): bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+16:03:41 WAIT claude: bash -c for e in ../ENTRY ../ENTRY_v5b_both C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v6_check/v6_neon_snap; do python -u -X utf8 ../slides_draft/tools/harsh_check.py "$e" prac
+16:57:13 WAIT claude: bash -c for e in ../ENTRY ../ENTRY_v5b_both ../slides_draft/data/v6_snap_1545; do python -u -X utf8 ../slides_draft/tools/harsh_check.py "$e" practice 7 contest+harsh_suite; done
+17:08:33 FREE claude after 4106s: bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+20:21:34 GOT  claude (waited 0s): bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+21:30:15 FREE claude after 4121s: bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+21:45:44 GOT  gemini (waited 0s): python -u -X utf8 scratch/run_v8_gpu_gates.py candidates/v8_shield
+21:54:04 WAIT claude: python -u -X utf8 ../slides_draft/tools/nm_pick.py ../ENTRY
+21:57:46 FREE gemini after 722s: python -u -X utf8 scratch/run_v8_gpu_gates.py candidates/v8_shield
+21:58:26 GOT  claude (waited 0s): python -u -X utf8 ../real_photos/run_rig_light.py ../real_photos/rig_20261212_1435_normal ../slides_draft/data/rig_light_v8_fails xpu ../slides_draft/data/v8_snap_2156 ../ENTRY
+22:00:26 WAIT claude: python -u -X utf8 ../slides_draft/tools/nm_live_pick.py ../slides_draft/data/v8_snap_2156 xpu
+22:00:34 WAIT claude: bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+22:05:27 FREE claude after 421s: python -u -X utf8 ../real_photos/run_rig_light.py ../real_photos/rig_20261212_1435_normal ../slides_draft/data/rig_light_v8_fails xpu ../slides_draft/data/v8_snap_2156 ../ENTRY
+22:05:28 GOT  claude (waited 294s): bash -c 
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 1 0 > "$1/practice_clean.log" 2>&1
+python -X utf8 ../local_arc/ev_arc.py xpu "$0" practice 8 1 > "$1/practice_contest.log" 2>&1
+python 
+22:11:02 WAIT claude: python -u -X utf8 ../slides_draft/tools/nm_live_pick.py ../slides_draft/data/v8_snap_2156 xpu --plain
+22:58:16 WAIT claude: bash -c python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY practice 7 contest+light_strong; python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY_v5_backup practice 7 contest+li
+22:58:58 GOT  claude (waited 42s): bash -c python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY practice 7 contest+light_strong; python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY_v5_backup practice 7 contest+li
+23:05:11 FREE claude after 374s: bash -c python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY practice 7 contest+light_strong; python -u -X utf8 ../slides_draft/tools/harsh_check.py ../ENTRY_v5_backup practice 7 contest+li

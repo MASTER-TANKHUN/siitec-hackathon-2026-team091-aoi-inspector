@@ -1,0 +1,39 @@
+[bottle_broken_large]
+damaged glass bottle rim
+
+[bottle_broken_small]
+cracked glass edge
+chipped rim on glass bottle
+
+[bottle_contamination]
+object inside glass tube
+
+[hazelnut_crack]
+broken nut shell
+cracked hazelnut
+
+[hazelnut_cut]
+a thin cut mark
+
+[hazelnut_hole]
+a small dark hole
+
+[hazelnut_print]
+white painted text
+white graffiti
+
+[metal_nut_bent]
+deformed metal tip
+- a clean metal nut
+
+[metal_nut_color]
+colored ink spot
+marker stain on metal
+
+[metal_nut_flip]
+a metal gear
+a silver metal object
+
+[metal_nut_scratch]
+a scratch on metal
+narrow scratch gouge on metal

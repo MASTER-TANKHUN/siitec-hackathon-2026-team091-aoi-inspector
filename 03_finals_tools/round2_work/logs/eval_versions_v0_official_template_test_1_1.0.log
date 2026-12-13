@@ -1,0 +1,40 @@
+[gpulock] GPU busy, claude waits in line ...
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   4%|4         | 17/418 [00:00<00:02, 157.00it/s]Loading weights:   8%|7         | 33/418 [00:00<00:04, 94.30it/s] Loading weights: 100%|##########| 418/418 [00:00<00:00, 1224.61it/s]
+versions/v0_official_template test N=1 s=1.0: 162/1011 = 0.160 | OK boards 160/1004 | NG boards 2/7
+  back   ic     0/1
+  back   ok     0/250
+  fc75   ok     0/251
+  fc75   usb    0/2
+  front  grille 2/2
+  front  ok     160/251
+  irmod  ir     0/2
+  irmod  ok     0/252
+  wrong: ic -> grille x1
+  wrong: ir -> grille x2
+  wrong: ok -> grille x844
+  wrong: usb -> grille x2
+  bad ('pcb1/0162.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0059.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0688.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0925.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0173.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0836.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0367.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0806.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0786.JPG', 0, 'ok', 'grille', 'no board')
+  bad ('pcb1/0040.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0358.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0662.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0884.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0825.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0744.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0735.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0809.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0037.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0869.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0122.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0894.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0890.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0979.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0547.JPG', 0, 'ok', 'grille', '')
+  bad ('pcb1/0587.JPG', 0, 'ok', 'grille', '')

@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  11%|█         | 47/418 [00:00<00:00, 420.41it/s]Loading weights:  28%|██▊       | 118/418 [00:00<00:00, 575.37it/s]Loading weights:  42%|████▏     | 177/418 [00:00<00:00, 334.60it/s]Loading weights:  52%|█████▏    | 219/418 [00:00<00:00, 336.08it/s]Loading weights:  93%|█████████▎| 389/418 [00:00<00:00, 695.36it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 591.64it/s]
+01_NG_r000 01_NG exp ic     | ic      m0.84 | ic      m0.84
+01_NG_r035 01_NG exp ic     | ic      m0.78 | ic      m0.78
+01_NG_r090 01_NG exp ic     | ic      m0.86 | ic      m0.86
+01_NG_r140 01_NG exp ic     | ic      m0.85 | ic      m0.85
+01_NG_r180 01_NG exp ic     | ic      m0.87 | ic      m0.87
+01_NG_r270 01_NG exp ic     | ic      m0.84 | ic      m0.84
+03_NG_r000 03_NG exp ir     | ir      m0.92 | ir      m0.92
+03_NG_r035 03_NG exp ir     | ir      m0.92 | ir      m0.92
+03_NG_r090 03_NG exp ir     | ir      m0.92 | ir      m0.92
+03_NG_r140 03_NG exp ir     | ir      m0.92 | ir      m0.92
+03_NG_r180 03_NG exp ir     | ir      m0.93 | ir      m0.93
+03_NG_r270 03_NG exp ir     | ir      m0.92 | ir      m0.92
+05_OK_r000 05_OK exp ok     | ok      m0.89 | ok      m0.89
+05_OK_r035 05_OK exp ok     | ok      m0.87 | ok      m0.87
+05_OK_r090 05_OK exp ok     | ok      m0.88 | ok      m0.88
+05_OK_r140 05_OK exp ok     | ok      m0.77 | ok      m0.77
+05_OK_r180 05_OK exp ok     | ok      m0.90 | ok      m0.90
+05_OK_r270 05_OK exp ok     | ok      m0.90 | ok      m0.90
+07_NG_r000 07_NG exp grille | grille  m0.76 | grille  m0.76
+07_NG_r035 07_NG exp grille | grille  m0.75 | grille  m0.75
+07_NG_r090 07_NG exp grille | grille  m0.85 | grille  m0.85
+07_NG_r140 07_NG exp grille | grille  m0.83 | grille  m0.83
+07_NG_r180 07_NG exp grille | grille  m0.75 | grille  m0.75
+07_NG_r270 07_NG exp grille | grille  m0.76 | grille  m0.76
+13_OK_r000 13_OK exp ok     | ok      m0.93 | ok      m0.93
+13_OK_r035 13_OK exp ok     | ok      m0.93 | ok      m0.93
+13_OK_r090 13_OK exp ok     | ok      m0.93 | ok      m0.93
+13_OK_r140 13_OK exp ok     | ok      m0.93 | ok      m0.93
+13_OK_r180 13_OK exp ok     | ok      m0.93 | ok      m0.93
+13_OK_r270 13_OK exp ok     | ok      m0.94 | ok      m0.94
+17_NG_r000 17_NG exp usb    | usb     m0.72 | usb     m0.72
+17_NG_r035 17_NG exp usb    | usb     m0.70 | usb     m0.70
+17_NG_r090 17_NG exp usb    | usb     m0.71 | usb     m0.71
+17_NG_r140 17_NG exp usb    | usb     m0.45 | usb     m0.45
+17_NG_r180 17_NG exp usb    | usb     m0.72 | usb     m0.72
+17_NG_r270 17_NG exp usb    | usb     m0.72 | usb     m0.72
+../ENTRY: 36/36 right · red LED right 36/36 · points 144/144 · NG->OK 0
+../ENTRY_v5b_both: 36/36 right · red LED right 36/36 · points 144/144 · NG->OK 0

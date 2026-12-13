@@ -1,0 +1,15 @@
+[gpulock] GPU busy, claude waits in line ...
+../ENTRY practice N=7 mode=contest+light_strong seed=7 dev=xpu: 140/140 = 1.000 | OK 56/56 | NG 84/84 | NG->OK 0 | my_filter 73 ms median, 168 max | 186 s
+  per colour: {'red': '20/20', 'green': '20/20', 'blue': '20/20', 'yellow': '20/20', 'magenta': '20/20', 'cyan': '20/20', 'white': '20/20'}
+  per hazard (i % 7): {0: '20/20', 1: '20/20', 2: '20/20', 3: '20/20', 4: '20/20', 5: '20/20', 6: '20/20'}
+../ENTRY_v5_backup practice N=7 mode=contest+light_strong seed=7 dev=xpu: 135/140 = 0.964 | OK 54/56 | NG 81/84 | NG->OK 1 | my_filter 95 ms median, 261 max | 176 s
+  per colour: {'red': '20/20', 'green': '19/20', 'blue': '17/20', 'yellow': '20/20', 'magenta': '20/20', 'cyan': '19/20', 'white': '20/20'}
+  wrong: grille -> none x2
+  wrong: grille -> ok x1
+  wrong: ok -> none x2
+  bad ('05', 2, 'blue', 'ok', 'none', 'no board')
+  bad ('06', 5, 'cyan', 'grille', 'none', 'no board')
+  bad ('07', 1, 'green', 'grille', 'ok', 'grille 0.61')
+  bad ('16', 2, 'blue', 'ok', 'none', 'no board')
+  bad ('18', 2, 'blue', 'grille', 'none', 'no board')
+  per hazard (i % 7): {0: '20/20', 1: '19/20', 2: '17/20', 3: '20/20', 4: '20/20', 5: '19/20', 6: '20/20'}

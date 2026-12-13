@@ -1,0 +1,364 @@
+{
+ "_source": "VIDEO_PLAN.md section 6 (28 Nov 2026). Every number on screen must come from this file.",
+ "baseline": {
+  "harness": 0.122,
+  "slide": 0.124
+ },
+ "claude": {
+  "v1": 0.639,
+  "v2": 0.663
+ },
+ "gemini": {
+  "v1": 0.724,
+  "v2": 0.797
+ },
+ "gpt": 0.357,
+ "final": {
+  "train_colab": 0.86,
+  "colab_seconds": 14.6
+ },
+ "v5": {
+  "train_colab": 0.886,
+  "train0": 0.8859,
+  "colab_seconds": 14.6,
+  "rot5_new": 0.841,
+  "v3_rot5_new": 0.837,
+  "fn": 21,
+  "fp": 7,
+  "tp": 107,
+  "_note": "submitted 29 Nov after staff rule: every box from OWLv2. rot5_new measured with siit_bench trainrot sets, NOT comparable to rot5_mean (old method)"
+ },
+ "v8": {
+  "train_colab": 0.986,
+  "train0": 0.986,
+  "train5": 0.9002,
+  "dev5": 0.8643,
+  "colab_seconds": 18.9,
+  "tp": 124,
+  "fp": 0,
+  "fn": 4,
+  "jitter_mean": 0.9783,
+  "jitter_min": 0.9707,
+  "jitter_sd": 0.02,
+  "jitter_seeds": 6,
+  "jitter_runs": [
+   0.986,
+   0.9777,
+   0.9718,
+   0.9777,
+   0.9707,
+   0.986
+  ],
+  "_note": "submit_v8 = Gemini phase 7 final_p7_098_max. Colab T4 29 Nov 21:56 and 22:00 both 0.986. train5/dev5/jitter re-run by Claude. dev5 was used to accept rules, so it is not unseen"
+ },
+ "bench_v8": {
+  "train5": 0.9001,
+  "dev5": 0.8643,
+  "hold5": 0.6639,
+  "bench5": 0.7771,
+  "hold_r": [
+   0.6763,
+   0.6121,
+   0.676,
+   0.7114,
+   0.6439
+  ],
+  "v5_hold5": 0.6757,
+  "_note": "siit_bench 29 Nov 22:40, MVTec images not in train, 5 orientations. hold = locked half never used to pick v8 rules (opened 5th time, report only). v5_hold5 same method (Claude 29 Nov)"
+ },
+ "g11_03": {
+  "train0": 0.9625,
+  "train_colab": 0.957,
+  "near_img": "train_0059",
+  "near_score": 0.2026,
+  "near_thr": 0.2,
+  "near_margin": 0.0026,
+  "_note": "Colab T4 29 Nov 15:56. Only bottle_broken_small differed (local 9/2/3, Colab 8/2/4)"
+ },
+ "rot5_v8": {
+  "views": [
+   0.986,
+   0.8496,
+   0.8815,
+   0.8785,
+   0.9051
+  ],
+  "mean": 0.9001,
+  "v3_mean": 0.837,
+  "weak": [
+   [
+    "bottle_broken_small",
+    0.733
+   ],
+   [
+    "metal_nut_scratch",
+    0.809
+   ]
+  ],
+  "chip_img": "train_0148",
+  "chip_box": [
+   656,
+   647,
+   681,
+   670
+  ],
+  "_note": "siit_bench trainrot sets (same method as v5.rot5_new / v3_rot5_new), r0 r90 r180 r270 mirror, per-class F1 mean of 5. 29 Nov"
+ },
+ "rot5_mean": {
+  "v2": 0.738,
+  "v3": 0.82
+ },
+ "rot6_v3": [
+  0.86,
+  0.847,
+  0.824,
+  0.827,
+  0.827,
+  0.777
+ ],
+ "rot6_v2": [
+  0.797,
+  0.738,
+  0.73,
+  0.758,
+  0.757,
+  0.707
+ ],
+ "visual_prompt_heldout": {
+  "before": 0.133,
+  "after": 0.435
+ },
+ "negative_prompt_bent": {
+  "before": 0.58,
+  "after": 0.19
+ },
+ "flip": {
+  "correct": 12,
+  "total": 12,
+  "f1_all_orient": 1.0
+ },
+ "cmaes": {
+  "params": 16,
+  "tuned_half": 0.021,
+  "unseen_half": -0.001,
+  "all": 0.008
+ },
+ "remove_7_rules": {
+  "train": -0.004,
+  "rot5": -0.006,
+  "unseen": -0.011
+ },
+ "scratch_split": {
+  "iou_before": [
+   0.19,
+   0.21
+  ],
+  "iou_after": [
+   0.83,
+   0.95
+  ],
+  "f1_0deg": [
+   0.556,
+   0.789
+  ],
+  "f1_rot5": [
+   0.484,
+   0.583
+  ]
+ },
+ "bottle_rot180": {
+  "broken_large_rot180": [
+   0.462,
+   0.889
+  ],
+  "rot5": [
+   0.66,
+   0.834
+  ]
+ },
+ "bottle_rim": {
+  "bins": 36,
+  "deg_per_bin": 10,
+  "broken_large_min_bins": 8,
+  "normal_max_px": 227
+ },
+ "hazelnut_crack": {
+  "owl_score": 0.013,
+  "threshold": 0.03,
+  "normal_max_px": 326,
+  "crack_px": [
+   2451,
+   7476
+  ],
+  "rot5": [
+   0.564,
+   0.784
+  ]
+ },
+ "pinhole": {
+  "resize": 256,
+  "px": 2,
+  "hole_rot5": [
+   0.695,
+   0.763
+  ]
+ },
+ "bent_shadow": {
+  "normal_max": 53.7,
+  "bent_range": [
+   82.8,
+   100
+  ],
+  "bent_hits": [
+   10,
+   12
+  ],
+  "f1_0deg": 0.963,
+  "correct": [
+   13,
+   14
+  ],
+  "false_pos": 0
+ },
+ "miss_v2": {
+  "total": 38,
+  "owl_unseen": 0,
+  "filter_dropped": 34,
+  "wrong_label": 4,
+  "false_pos": 9
+ },
+ "miss_final": {
+  "total": 24,
+  "owl_unseen": 0,
+  "filter_dropped": 21,
+  "wrong_label": 3,
+  "false_pos": 10,
+  "fp_normal": 2,
+  "fp_other_class": 5,
+  "fp_wrong_place": 3
+ },
+ "miss_v8": {
+  "total": 4,
+  "owl_unseen": 1,
+  "filter_dropped": 3,
+  "wrong_label": 0,
+  "false_pos": 0,
+  "_note": "ev.py 29 Nov: 0095/0140/0148 have a same-label OWLv2 box (score 0.04-0.056) the filter dropped; 0171 bent has no candidate (removed by the official NMS)"
+ },
+ "experiments_log": {
+  "files": 14,
+  "keep": 66,
+  "drop": 343,
+  "_note": "149 (43/106) to 29 Nov noon + Claude C6 21 (2/19), C7 1 kept value only (252-row sweep not counted), C8 20 (0/20), C9 18 (0/18), phase 10 TOGGLE/PROMPT/NEG 137 (0/137, INLINE not counted), G11 7 (6/1) + Gemini phase 6 29 (4/25), phase 7 20 (ACCEPT+CHAMPION 8 / reject+DEV_WIN_HOLD 12). BASE rows not counted. 29 Nov 22:50",
+  "_note_v9": "+7 rows of submit_v9/LOG.md v9-01..v9-04b (keep 2: v9-01, v9-02; drop 5), v9-00 baseline not counted. 1 Dec"
+ },
+ "phase4_lock": {
+  "design": 118,
+  "locked": 60,
+  "base_locked_0deg": 0.805,
+  "base_locked_rot5": 0.749,
+  "ideas": 6,
+  "passed": 0,
+  "ideas_locked_0deg": [
+   0.801,
+   0.795,
+   0.805,
+   0.805,
+   0.805,
+   0.805
+  ]
+ },
+ "ablation_rot5": {
+  "full": 0.82,
+  "lone_hole": 0.814,
+  "edge_contamination": 0.814,
+  "bottle_broken_large": 0.804,
+  "bottle_broken_small": 0.812,
+  "all_four": 0.783
+ },
+ "v3_vs_v2": {
+  "better": 15,
+  "worse": 6,
+  "correct": [
+   90,
+   104
+  ],
+  "false_pos": [
+   9,
+   10
+  ]
+ },
+ "owl": {
+  "grid": 60,
+  "cells": 3600,
+  "top_per_class": 100,
+  "nms_iou": 0.3,
+  "max_boxes": 10,
+  "match_iou": 0.3
+ },
+ "train_set": {
+  "images": 178,
+  "classes": 11,
+  "objects": 3,
+  "normal": 62,
+  "normal_bottle": 17,
+  "normal_hazelnut": 19,
+  "normal_nut": 26
+ },
+ "v9": {
+  "train_colab": 0.994,
+  "train0": 0.9943,
+  "train5": 0.9119,
+  "dev5": 0.8718,
+  "colab_seconds": 20.2,
+  "tp": 126,
+  "fp": 0,
+  "fn": 2,
+  "jitter_mean": 0.9866,
+  "jitter_min": 0.9789,
+  "jitter_sd": 0.02,
+  "jitter_seeds": 6,
+  "jitter_runs": [
+   0.9943,
+   0.9859,
+   0.98,
+   0.9859,
+   0.9789,
+   0.9943
+  ],
+  "_note": "submit_v9 (locked 30 Nov). Colab T4 30 Nov 23:46 = 0.994 (126/0/2). jitter re-run by Claude 1 Dec (siit_bench/study/p6/p11/jitter_v9_rerun.log)"
+ },
+ "bench_v9": {
+  "train5": 0.9119,
+  "dev5": 0.8718,
+  "hold5": 0.6639,
+  "bench5": 0.782,
+  "train_r": [
+   0.9943,
+   0.8633,
+   0.891,
+   0.8921,
+   0.9186
+  ],
+  "weak": [
+   [
+    "metal_nut_scratch",
+    0.809
+   ],
+   [
+    "bottle_broken_small",
+    0.861
+   ]
+  ],
+  "v5_hold5": 0.6757,
+  "_note": "siit_bench/study/p6/p11/bench_v9.json, 5 orientations r0 r90 r180 r270 mirror (same method as rot5_v8/bench_v8). hold opened 6th time, report only"
+ },
+ "miss_v9": {
+  "total": 2,
+  "owl_unseen": 1,
+  "filter_dropped": 1,
+  "wrong_label": 0,
+  "false_pos": 0,
+  "_note": "train_0171 bent: no OWLv2 candidate (NO_CAND); train_0140 scratch: OWLv2 box rank 8 score 0.0439 IoU 0.78 dropped by the filter (handoff H3)"
+ }
+}

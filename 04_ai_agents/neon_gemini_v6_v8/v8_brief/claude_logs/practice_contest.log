@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/418 [00:00<00:04, 87.03it/s]Loading weights:  17%|█▋        | 69/418 [00:00<00:00, 380.81it/s]Loading weights:  26%|██▌       | 108/418 [00:00<00:00, 370.53it/s]Loading weights:  35%|███▍      | 146/418 [00:00<00:00, 336.26it/s]Loading weights:  43%|████▎     | 181/418 [00:00<00:00, 280.36it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 618.80it/s]
+C:/Users/USER/AppData/Local/Temp/claude/s/821822214615/scratchpad/v7_check/v7_snap practice N=8 s=1.0: 160/160 = 1.000 | OK boards 64/64 | NG boards 96/96
+  back   ic     8/8
+  back   ok     8/8
+  fc75   ok     16/16
+  fc75   usb    32/32
+  front  grille 40/40
+  front  ok     24/24
+  irmod  ir     16/16
+  irmod  ok     16/16

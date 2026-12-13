@@ -1,0 +1,11 @@
+160 images on cpu
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 59/418 [00:00<00:00, 537.77it/s]Loading weights:  27%|██▋       | 113/418 [00:00<00:00, 493.55it/s]Loading weights:  39%|███▉      | 163/418 [00:00<00:00, 382.92it/s]Loading weights:  49%|████▉     | 204/418 [00:00<00:00, 358.05it/s]Loading weights:  58%|█████▊    | 241/418 [00:00<00:00, 360.96it/s]Loading weights: 100%|██████████| 418/418 [00:00<00:00, 663.43it/s]
+0 20s
+40 265s
+80 450s
+120 628s
+data/v8_snap_2156 cpu total 158 / 160 | NG->OK 0 | OK->NG 2
+per hazard: {'glare': '20/20', 'shadow': '20/20', 'blue_desk_clip': '20/20', 'extreme_wb': '19/20', 'heavy_blur': '20/20', 'heavy_tilt': '20/20', 'hand_edge': '20/20', 'low_light_moire': '19/20'}
+  wrong g_extreme_wb_00191 02 ok -> ic
+  wrong g_low_light_moire_00195 02 ok -> ic
+done 160 801s

@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   9%|8         | 37/418 [00:00<00:01, 359.22it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2264.90it/s]
+../round2_gemini/candidates/v4_aoi_full practice N=1 s=0.0: 20/20 = 1.000 | OK boards 8/8 | NG boards 12/12
+  back   ic     1/1
+  back   ok     1/1
+  fc75   ok     2/2
+  fc75   usb    4/4
+  front  grille 5/5
+  front  ok     3/3
+  irmod  ir     2/2
+  irmod  ok     2/2

@@ -1,0 +1,1 @@
+VARIANTS = [("gate_bottle_26", [("NORMAL_GATE_BOTTLE = 28.0", "NORMAL_GATE_BOTTLE = 26.0")])]

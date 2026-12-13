@@ -1,0 +1,11 @@
+[gpulock] GPU busy, claude waits in line ...
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   5%|5         | 21/418 [00:00<00:02, 179.49it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2205.04it/s]
+entry test N=1 s=0.0: 1011/1011 = 1.000 | OK boards 1004/1004 | NG boards 7/7
+  back   ic     1/1
+  back   ok     250/250
+  fc75   ok     251/251
+  fc75   usb    2/2
+  front  grille 2/2
+  front  ok     251/251
+  irmod  ir     2/2
+  irmod  ok     252/252

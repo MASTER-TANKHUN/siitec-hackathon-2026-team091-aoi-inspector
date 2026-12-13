@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   3%|2         | 12/418 [00:00<00:03, 106.63it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2465.57it/s]
+entry test N=1 s=0.0: 1003/1011 = 0.992 | OK boards 996/1004 | NG boards 7/7
+  back   ic     1/1
+  back   ok     250/250
+  fc75   ok     251/251
+  fc75   usb    2/2
+  front  grille 2/2
+  front  ok     251/251
+  irmod  ir     2/2
+  irmod  ok     244/252
+  wrong: ok -> none x8
+  bad ('pcb3/0004.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0028.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0049.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0917.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0898.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0659.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0384.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0451.JPG', 0, 'ok', 'none', 'no board')

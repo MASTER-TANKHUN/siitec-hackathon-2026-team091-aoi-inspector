@@ -1,0 +1,22 @@
+05_OK_1   05_OK exp ok     | ok      m0.93
+shot_001  05_OK exp ok     | ok      m0.86
+shot_002  11_OK exp ok     | ok      m0.78
+shot_003  12_NG exp grille | grille  m0.53
+shot_004  03_NG exp ir     | ir      m0.90
+shot_005  14_OK exp ok     | ok      m0.82
+shot_006  06_NG exp grille | grille  m0.64
+shot_007  17_NG exp usb    | usb     m0.71
+shot_008  18_NG exp grille | grille  m0.61
+shot_009  02_OK exp ok     | ok      m0.79
+shot_010  15_NG exp usb    | usb     m0.76
+shot_011  13_OK exp ok     | ok      m0.90
+shot_012  07_NG exp grille | grille  m0.84
+shot_013  01_NG exp ic     | ic      m0.81
+shot_014  20_NG exp ir     | ir      m0.81
+shot_015  04_OK exp ok     | ok      m0.78
+shot_016  08_OK exp ok     | ok      m0.87
+shot_017  19_NG exp usb    | usb     m0.76
+shot_018  16_OK exp ok     | ok      m0.77
+shot_019  09_NG exp usb    | usb     m0.69
+shot_020  10_NG exp grille | grille  m0.73
+../slides_draft/data/v8_snap_2156: 21/21 right · red LED right 21/21 · points 84/84 · NG->OK 0

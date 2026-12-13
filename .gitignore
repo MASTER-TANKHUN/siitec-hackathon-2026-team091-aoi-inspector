@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+*.env
+# caches and big data (not part of this repo)
+scratch/
+cache/
+*_cache/
+*.pt
+*.pth
+*.safetensors
+*.mp4
+visa/
+round2_official/
+04_owl_cache/

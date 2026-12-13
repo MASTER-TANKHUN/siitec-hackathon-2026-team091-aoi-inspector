@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/418 [00:00<?, ?it/s]Loading weights:   3%|3         | 13/418 [00:00<00:03, 123.13it/s]Loading weights: 100%|##########| 418/418 [00:00<00:00, 2561.94it/s]
+../round2_gemini/candidates/v4_aoi_full test N=2 s=1.0: 2008/2022 = 0.993 | OK boards 1994/2008 | NG boards 14/14
+  back   ic     2/2
+  back   ok     497/500
+  fc75   ok     498/502
+  fc75   usb    4/4
+  front  grille 4/4
+  front  ok     498/502
+  irmod  ir     4/4
+  irmod  ok     501/504
+  wrong: ok -> grille x3
+  wrong: ok -> ic x3
+  wrong: ok -> none x8
+  bad ('pcb1/0358.JPG', 0, 'ok', 'grille', 'grille 0.36')
+  bad ('pcb1/0915.JPG', 0, 'ok', 'grille', 'grille 0.47')
+  bad ('pcb1/0188.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb1/0560.JPG', 0, 'ok', 'grille', 'grille 0.55')
+  bad ('pcb2/0438.JPG', 1, 'ok', 'ic', 'ic 0.52')
+  bad ('pcb2/0053.JPG', 0, 'ok', 'ic', 'ic 0.49')
+  bad ('pcb2/0713.JPG', 1, 'ok', 'ic', 'ic 0.54')
+  bad ('pcb3/0841.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb3/0376.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb3/0403.JPG', 1, 'ok', 'none', 'no board')
+  bad ('pcb4/0206.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb4/0041.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb4/0514.JPG', 0, 'ok', 'none', 'no board')
+  bad ('pcb4/0840.JPG', 0, 'ok', 'none', 'no board')

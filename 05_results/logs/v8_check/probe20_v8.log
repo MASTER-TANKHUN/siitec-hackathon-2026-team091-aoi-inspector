@@ -1,0 +1,15 @@
+== ratchpad/v8_check/v8_snap
+white_ red           ir      pot 0.11 led_clear 0.95 led_black 0.62
+white_ green         ir      pot 0.12 led_clear 0.96 led_black 0.77
+white_ blue          ir      pot 0.10 led_clear 0.96 led_black 0.72
+white_ yellow        ir      pot 0.11 led_clear 0.96 led_black 0.79
+white_ magenta       ir      pot 0.13 led_clear 0.97 led_black 0.68
+white_ cyan          ir      pot 0.11 led_clear 0.95 led_black 0.81
+white_ white         ir      pot 0.13 led_clear 0.93 led_black 0.86
+harsh_ mono_red      none    no board
+harsh_ mono_green    ir      pot 0.12 led_clear 0.96 led_black 0.83
+harsh_ mono_blue     ir      pot 0.13 led_clear 0.96 led_black 0.75
+harsh_ flare         ir      pot 0.12 led_clear 0.95 led_black 0.88
+harsh_ rolling       ir      pot 0.12 led_clear 0.93 led_black 0.83
+harsh_ spotlight     ir      pot 0.13 led_clear 0.94 led_black 0.82
+harsh_ awb_wood_dim  ir      pot 0.14 led_clear 0.94 led_black 0.82
